@@ -7,6 +7,7 @@
     <title>Узоры России — народы и культуры</title>
     <meta name="description"
         content="Познакомься с народами России: интерактивная карта, презентации о культуре и традициях, тесты для проверки знаний.">
+    <link rel="stylesheet" href="quiz.css">
     <style>
         :root {
             font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
@@ -3281,7 +3282,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="journey-step"><span>03</span>
                     <div><b>Пройди тест</b><small>Проверь, что удалось запомнить</small></div>
                 </div>
-                <p class="journey-note">Для всех десяти народов доступны презентации. Тесты готовятся.</p>
+                <p class="journey-note">Для всех десяти народов доступны презентации и тесты.</p>
             </div>
         </section>
         <section id="peoples" class="catalog" aria-labelledby="catalogTitle">
@@ -3326,6 +3327,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <a id="slideTest" class="slide-control slide-test">Пройти тест</a>
             </div>
         </section>
+        <section id="quiz" class="quiz" hidden aria-label="Вопросы теста"></section>
         <section class="placeholder-content">
             <div class="placeholder-inner"><svg id="presentationIcon" class="placeholder-icon" viewBox="0 0 64 64"
                     fill="none" aria-hidden="true">
@@ -3564,6 +3566,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         class="legend-center"></i>Региональные центры</span></div>
         </main>
     </div>
+    <script src="quiz.js"></script>
     <script>
         (() => {
             'use strict'; const NS = 'http://www.w3.org/2000/svg';
@@ -3708,7 +3711,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     const button = document.createElement('button'); button.type = 'button'; button.className = 'slide-dot'; button.dataset.slide = number; button.textContent = number; button.setAttribute('aria-label', 'Слайд ' + number); button.onclick = () => showSlide(number); $('slidePages').append(button);
                 }
                 showSlide(1);
-                $('learningCaption').textContent = 'В презентации ' + deck.count + ' слайдов. Тест по этому материалу пока готовится.';
+                $('learningCaption').textContent = 'В презентации ' + deck.count + ' слайдов. После просмотра можно пройти тест.';
             }
             $('slidePrev').onclick = () => showSlide(currentSlide - 1);
             $('slideNext').onclick = () => showSlide(currentSlide + 1);
@@ -3751,6 +3754,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 $('learningMap').href = '#/map/' + PEOPLE_SLUGS[i]; $('learningNext').href = isTest ? '#/' : lessonURL(i, 'test'); $('learningNext').textContent = isTest ? 'Выбрать другой народ →' : 'Далее: тест →';
                 $('learningCaption').textContent = isTest ? 'Это страница-заглушка. Вопросы и результаты появятся после добавления теста.' : 'Следующий шаг — тест. Пока для него также открывается страница-заглушка.';
                 openPresentation(i, stage);
+                $('quiz').hidden = !isTest;
+                if (isTest) {
+                    document.querySelector('.placeholder-content').hidden = true;
+                    $('learningNext').hidden = true;
+                    $('learningCaption').textContent = 'Вопросы составлены по материалам презентации.';
+                    renderQuiz($('quiz'), PEOPLE_SLUGS[i]);
+                }
                 document.title = name + ' — ' + (isTest ? 'тест' : 'презентация') + ' · Узоры России';
             }
             function renderRoute() {
