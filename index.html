@@ -3029,6 +3029,56 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             pointer-events: none
         }
 
+        .people-pin.is-complete .core {
+            fill: #85dda5
+        }
+
+        .people-pin.is-complete:not(.selected) .outer {
+            stroke: #85dda5
+        }
+
+        .people-pin.is-complete:not(.selected):is(.active, :hover, :focus) .outer {
+            stroke: #fff
+        }
+
+        .people-card.is-complete {
+            border-color: #85dda5;
+            background: #244c38;
+            box-shadow: inset 4px 0 #85dda5
+        }
+
+        .people-card.is-complete:hover {
+            background: #2c5a43
+        }
+
+        .people-card.is-complete .people-card-status {
+            color: #b4f1c1
+        }
+
+        .map-legend .map-focus-legend {
+            flex-wrap: wrap;
+            gap: 15px
+        }
+
+        .map-legend {
+            font-size: 14px
+        }
+
+        .map-legend [hidden] {
+            display: none
+        }
+
+        .legend-test {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e7dcc7
+        }
+
+        .legend-test.is-complete {
+            background: #85dda5
+        }
+
         /* Numbered image presentations. */
         .slide-player[hidden],
         .placeholder-content[hidden] {
@@ -3598,9 +3648,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <g id="peopleMarkers"></g>
                 </svg></div>
             <div id="status" class="status">Наведи на номер — карточка слева. Нажми — исследуй место проживания.</div>
-            <div id="mapLegend" class="map-legend" hidden><span><i class="legend-area"></i>Ареал
+            <div id="mapLegend" class="map-legend" aria-label="Обозначения на карте">
+                <span><i class="legend-test is-complete" aria-hidden="true"></i>Тест пройден</span>
+                <span><i class="legend-test" aria-hidden="true"></i>Тест ещё не пройден</span>
+                <span id="mapFocusLegend" class="map-focus-legend" hidden><span><i class="legend-area"></i>Ареал
                     проживания</span><span><i class="legend-border"></i>Границы регионов</span><span><i
-                        class="legend-center"></i>Региональные центры</span></div>
+                        class="legend-center"></i>Региональные центры</span></span></div>
         </main>
     </div>
     <script src="quiz.js"></script>
@@ -3662,25 +3715,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             function selectPeople(i) {
                 selectedPeople = i; hoverPeople = null; cardPeople = null;
                 areaNodes.forEach((node, j) => node.style.display = j === i ? '' : 'none');
-                pinNodes.forEach((node, j) => { node.style.display = ''; node.setAttribute('tabindex', '0'); node.classList.remove('active'); node.classList.toggle('selected', j === i); node.setAttribute('aria-pressed', String(j === i)); node.setAttribute('aria-label', PEOPLES[j].name + ' — ' + (j === i ? 'вернуться ко всей карте' : PEOPLES[j].place)) });
+                pinNodes.forEach((node, j) => { node.style.display = ''; node.setAttribute('tabindex', '0'); node.classList.remove('active'); node.classList.toggle('selected', j === i); node.setAttribute('aria-pressed', String(j === i)); node.setAttribute('aria-label', peoplePinLabel(j)) });
                 $('mapSvg').classList.add('focused'); $('regionBorders').style.display = ''; $('regionalCenters').style.display = ''; $('selectedSettlement').style.display = '';
                 const settlement = PEOPLES[i], isRegionalCenter = REGIONAL_CENTERS.some(city => city.name === settlement.place); $('selectedSettlement').replaceChildren();
                 if (isRegionalCenter) { $('selectedSettlement').style.display = 'none' } else { const label = svgNode('text', { x: 9, y: -10, class: 'settlement-label' }); label.textContent = settlement.place; $('selectedSettlement').append(label) }
-                $('resetMap').hidden = false; $('mapLegend').hidden = false; $('status').textContent = FOCUS_HINT;
+                $('resetMap').hidden = false; $('mapFocusLegend').hidden = false; $('status').textContent = FOCUS_HINT;
                 showPeople(i); animateView(focusBounds(i)); $('resetMap').focus({ preventScroll: true });
             }
             function resetMap() {
                 const previous = selectedPeople; selectedPeople = null; hoverPeople = null; cardPeople = null;
-                areaNodes.forEach(n => n.style.display = 'none'); pinNodes.forEach((n, j) => { n.style.display = ''; n.setAttribute('tabindex', '0'); n.setAttribute('aria-pressed', 'false'); n.setAttribute('aria-label', PEOPLES[j].name + ' — ' + PEOPLES[j].place); n.classList.remove('active'); n.classList.remove('selected') });
+                areaNodes.forEach(n => n.style.display = 'none'); pinNodes.forEach((n, j) => { n.style.display = ''; n.setAttribute('tabindex', '0'); n.setAttribute('aria-pressed', 'false'); n.setAttribute('aria-label', peoplePinLabel(j)); n.classList.remove('active'); n.classList.remove('selected') });
                 for (const id of ['regionBorders', 'regionalCenters', 'selectedSettlement']) $(id).style.display = 'none';
-                $('mapSvg').classList.remove('focused'); $('resetMap').hidden = true; $('mapLegend').hidden = true; $('status').textContent = OVERVIEW_HINT;
+                $('mapSvg').classList.remove('focused'); $('resetMap').hidden = true; $('mapFocusLegend').hidden = true; $('status').textContent = OVERVIEW_HINT;
                 showPeople(null); animateView(FULL_VIEW.slice()); if (previous !== null) { pinNodes[previous].focus({ preventScroll: true }); pinNodes[previous].classList.remove('active'); cardPeople = null; showPeople(null) }
             }
             function renderPeoples() {
                 for (const [i, p] of PEOPLES.entries()) {
                     const area = svgNode('path', { class: 'people-area', d: p.areas.map(ring => ring.map((coord, k) => { const [x, y] = xy(...coord); return (k ? 'L' : 'M') + x.toFixed(3) + ',' + y.toFixed(3) }).join('') + 'Z').join('') }); area.style.display = 'none'; $('peopleAreas').append(area); areaNodes.push(area);
                     const pin = svgNode('g', { class: 'people-pin', tabindex: 0, role: 'button', 'aria-label': p.name + ' — ' + p.place, 'aria-pressed': 'false' });
-                    for (const [r, cls] of [[13, 'outer'], [10, 'core']]) pin.append(svgNode('circle', { r, class: cls })); const text = svgNode('text'); text.textContent = i + 1; pin.append(text); $('peopleMarkers').append(pin); pinNodes.push(pin);
+                    for (const [r, cls] of [[13, 'outer'], [10, 'core']]) pin.append(svgNode('circle', { r, class: cls })); const text = svgNode('text'); text.textContent = i + 1; pin.append(text, svgNode('title')); $('peopleMarkers').append(pin); pinNodes.push(pin);
                     pin.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') hoverOn(i) }); pin.addEventListener('pointerleave', () => hoverOff(i)); pin.addEventListener('focus', () => hoverOn(i)); pin.addEventListener('blur', () => hoverOff(i)); pin.addEventListener('click', e => { e.stopPropagation(); activatePeople(i) });
                     pin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activatePeople(i) } });
                 }
@@ -3700,11 +3753,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             EthnoProgress.init(PEOPLE_SLUGS.map((slug, i) => ({ slug, name: PEOPLES[i].name })));
             const PEOPLE_LOCATIONS = ['Горная Шория · Кузбасс, Хакасия и Алтай', 'Удмуртия · бассейн Чепцы', 'Чукотка · побережье Чукотского полуострова', 'Приамурье · Хабаровский и Приморский края', 'Север Республики Алтай', 'Ленинградская область · Санкт-Петербург', 'Нижний Амур · Сахалин', 'Псковская область · Печорский район', 'Сихотэ-Алинь · Приморье и Приамурье', 'Западная Камчатка · Магаданская область'];
             function lessonURL(i, stage = 'presentation') { return '#/' + stage + '/' + PEOPLE_SLUGS[i] }
+            function peoplePinLabel(i) {
+                return PEOPLES[i].name + ' - ' + (selectedPeople === i ? 'вернуться ко всей карте' : PEOPLES[i].place) + '. ' +
+                    (EthnoProgress.isTestComplete(PEOPLE_SLUGS[i]) ? 'Тест пройден' : 'Тест ещё не пройден');
+            }
+            function updateLearningProgress() {
+                const cards = $('homePeoples').querySelectorAll('.people-card');
+                PEOPLE_SLUGS.forEach((slug, i) => {
+                    const complete = EthnoProgress.isTestComplete(slug), card = cards[i], pin = pinNodes[i];
+                    if (card) {
+                        card.classList.toggle('is-complete', complete);
+                        card.querySelector('.people-card-status').textContent = complete ? '✓ Тест пройден' : 'ЗНАКОМСТВО';
+                        card.setAttribute('aria-label', PEOPLES[i].name + ' - открыть презентацию. ' + (complete ? 'Тест пройден' : 'Тест ещё не пройден'));
+                    }
+                    if (pin) {
+                        pin.classList.toggle('is-complete', complete);
+                        pin.setAttribute('aria-label', peoplePinLabel(i));
+                        pin.querySelector('title').textContent = PEOPLES[i].name + '. ' + (complete ? 'Тест пройден' : 'Тест ещё не пройден');
+                    }
+                });
+            }
             function renderHome() {
                 const grid = $('homePeoples'); grid.replaceChildren();
                 PEOPLES.forEach((person, i) => {
                     const card = document.createElement('a'); card.className = 'people-card'; card.href = lessonURL(i); card.setAttribute('aria-label', person.name + ' — открыть презентацию');
-                    const top = document.createElement('div'); top.className = 'people-card-top'; const num = document.createElement('span'); num.className = 'people-card-number'; num.textContent = String(i + 1).padStart(2, '0'); const tag = document.createElement('span'); tag.textContent = 'ЗНАКОМСТВО'; top.append(num, tag);
+                    const top = document.createElement('div'); top.className = 'people-card-top'; const num = document.createElement('span'); num.className = 'people-card-number'; num.textContent = String(i + 1).padStart(2, '0'); const tag = document.createElement('span'); tag.className = 'people-card-status'; tag.textContent = 'ЗНАКОМСТВО'; top.append(num, tag);
                     const title = document.createElement('h3'); title.textContent = person.name; const region = document.createElement('p'); region.textContent = PEOPLE_LOCATIONS[i];
                     const action = document.createElement('div'); action.className = 'people-card-cta'; const text = document.createElement('span'); text.textContent = 'Узнать больше'; const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true'); action.append(text, arrow); card.append(top, title, region, action); grid.append(card);
                 });
@@ -3828,7 +3901,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     }
                 }
             }
-            renderHome(); window.addEventListener('hashchange', renderRoute); renderRoute();
+            renderHome(); updateLearningProgress(); window.addEventListener('ethnokarta:progress', updateLearningProgress); window.addEventListener('hashchange', renderRoute); renderRoute();
 
         })();
     </script>

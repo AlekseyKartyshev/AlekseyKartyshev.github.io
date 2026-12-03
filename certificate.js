@@ -4,7 +4,7 @@
     const STORAGE_KEY = 'ethnokarta.progress.v1';
     const TEMPLATE_URL = new URL('assets/certificate-template.png', document.currentScript.src).href;
     const $ = id => document.getElementById(id);
-    let peoples = [], state = { results: {}, name: '' }, storageAvailable = true;
+    let peoples = [], state = { results: {}, attempts: {}, name: '', nameDraft: '' }, storageAvailable = true;
     let previewMode = false, previewName = '', certificateCanvas = null, certificateName = '';
     let generation = 0, templatePromise;
 
@@ -23,23 +23,52 @@
         try {
             const stored = JSON.parse(raw);
             const name = cleanName(stored?.name);
-            const next = { results: {}, name: validName(name) ? name : '' };
+            const next = {
+                results: {}, attempts: {}, name: validName(name) ? name : '',
+                nameDraft: typeof stored?.nameDraft === 'string' ? stored.nameDraft.slice(0, 80) : (validName(name) ? name : '')
+            };
             for (const { slug } of peoples) {
                 const result = stored?.results?.[slug];
                 if (result && Number.isInteger(result.score) && result.score >= 0 && result.score <= QUIZZES[slug].length && result.total === QUIZZES[slug].length && typeof result.completedAt === 'string' && Number.isFinite(Date.parse(result.completedAt))) {
                     next.results[slug] = { score: result.score, total: result.total, completedAt: result.completedAt };
                 }
+                const attempt = stored?.attempts?.[slug];
+                if (attempt && Array.isArray(attempt.answers) && attempt.answers.length === QUIZZES[slug].length &&
+                    attempt.answers.every((answer, index) => answer === null || (Number.isInteger(answer) && answer >= 0 && answer < QUIZZES[slug][index].length - 1))) {
+                    next.attempts[slug] = {
+                        answers: attempt.answers.slice(),
+                        submitted: attempt.submitted === true && attempt.answers.every(answer => answer !== null)
+                    };
+                }
             }
             return next;
-        } catch { return { results: {}, name: '' }; }
+        } catch { return { results: {}, attempts: {}, name: '', nameDraft: '' }; }
     }
 
     function persist() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageAvailable = true; }
         catch { storageAvailable = false; }
+        return storageAvailable;
+    }
+
+    function getAttempt(slug) {
+        if (storageAvailable) state = readState();
+        const attempt = state.attempts[slug];
+        return attempt ? { answers: attempt.answers.slice(), submitted: attempt.submitted } : null;
+    }
+
+    function saveAttempt(slug, answers, submitted = false) {
+        if (!Object.hasOwn(QUIZZES, slug) || !Array.isArray(answers) || answers.length !== QUIZZES[slug].length ||
+            !answers.every((answer, index) => answer === null || (Number.isInteger(answer) && answer >= 0 && answer < QUIZZES[slug][index].length - 1))) return false;
+        if (storageAvailable) state = readState();
+        state.attempts[slug] = { answers: answers.slice(), submitted: submitted && answers.every(answer => answer !== null) };
+        const saved = persist();
+        updateSummary();
+        return saved;
     }
 
     function completedCount() { return peoples.filter(({ slug }) => state.results[slug]).length; }
+    function isTestComplete(slug) { return Object.hasOwn(state.results, slug); }
     function isComplete() { return peoples.length > 0 && completedCount() === peoples.length; }
     function canGenerate() { return previewMode || isComplete(); }
     function updateSummary() {
@@ -61,6 +90,7 @@
             completedAt: previous?.completedAt || new Date().toISOString()
         };
         persist(); updateSummary();
+        window.dispatchEvent(new Event('ethnokarta:progress'));
         if (!wasComplete && isComplete()) requestAnimationFrame(() => openDialog());
         return completedCount();
     }
@@ -145,7 +175,7 @@
             location.hash = '#/certificate';
             return true;
         }
-        $('certificateName').value = previewMode ? previewName : state.name;
+        $('certificateName').value = previewMode ? previewName : state.nameDraft;
         $('certificateName').removeAttribute('aria-invalid');
         $('certificateNameError').textContent = '';
         if (!$('certificateDialog').open) $('certificateDialog').showModal();
@@ -205,6 +235,12 @@
         state = readState(); updateSummary();
         $('certificateOpen').addEventListener('click', openDialog);
         $('certificateClose').addEventListener('click', () => $('certificateDialog').close());
+        $('certificateName').addEventListener('input', () => {
+            if (previewMode) { previewName = $('certificateName').value; return; }
+            if (storageAvailable) state = readState();
+            state.nameDraft = $('certificateName').value.slice(0, 80);
+            persist(); updateSummary();
+        });
         $('certificateForm').addEventListener('submit', async event => {
             event.preventDefault();
             if (!canGenerate()) { $('certificateDialog').close(); render(); return; }
@@ -214,7 +250,7 @@
                 $('certificateName').setAttribute('aria-invalid', 'true'); $('certificateName').focus(); return;
             }
             if (previewMode) previewName = name;
-            else { state.name = name; persist(); updateSummary(); }
+            else { if (storageAvailable) state = readState(); state.name = name; state.nameDraft = name; persist(); updateSummary(); }
             $('certificateDialog').close();
             if (location.hash !== '#/certificate') {
                 await new Promise(resolve => {
@@ -245,11 +281,12 @@
         window.addEventListener('storage', event => {
             if (event.key !== STORAGE_KEY && event.key !== null) return;
             state = readState(); updateSummary();
+            window.dispatchEvent(new Event('ethnokarta:progress'));
             if (!canGenerate() && $('certificateDialog').open) $('certificateDialog').close();
             if (!$('certificatePage').hidden) render();
         });
     }
 
-    window.EthnoProgress = { init, saveResult, render, leaveCertificate };
+    window.EthnoProgress = { init, saveResult, getAttempt, saveAttempt, completedCount, isTestComplete, isStorageAvailable: () => storageAvailable, render, leaveCertificate };
     window.previewCertificate = previewCertificate;
 })();

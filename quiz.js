@@ -98,12 +98,21 @@ function renderQuiz(container, slug) {
     const questions = QUIZZES[slug];
     container.replaceChildren();
     if (!questions) return;
+    const attempt = window.EthnoProgress?.getAttempt(slug);
     const form = document.createElement('form');
     form.className = 'quiz-form';
     const intro = document.createElement('div'); intro.className = 'quiz-intro';
     const heading = document.createElement('h2'); heading.textContent = 'Что ты запомнил?';
     const hint = document.createElement('p'); hint.textContent = 'Выбери один ответ на каждый вопрос, затем проверь результат.';
     intro.append(heading, hint); form.append(intro);
+    const storageNotice = document.createElement('p'); storageNotice.className = 'quiz-storage-notice';
+    storageNotice.setAttribute('role', 'status'); intro.append(storageNotice);
+    const updateStorageNotice = () => {
+        storageNotice.textContent = window.EthnoProgress?.isStorageAvailable()
+            ? 'Ответы сохраняются автоматически в этом браузере. Можно вернуться позже и продолжить.'
+            : 'Браузер не разрешает сохранение. После закрытия или обновления страницы ответы могут потеряться.';
+    };
+    updateStorageNotice();
     const progress = document.createElement('p'); progress.className = 'quiz-progress'; progress.setAttribute('aria-live', 'polite');
     form.append(progress);
     questions.forEach((question, index) => {
@@ -122,6 +131,7 @@ function renderQuiz(container, slug) {
         choices.forEach(choice => {
             const label = document.createElement('label'); label.className = 'quiz-option';
             const input = document.createElement('input'); input.type = 'radio'; input.name = 'question-' + index; input.value = choice.value;
+            input.checked = attempt?.answers[index] === choice.value;
             const text = document.createElement('span'); text.textContent = choice.text;
             label.append(input, text); options.append(label);
         });
@@ -155,9 +165,16 @@ function renderQuiz(container, slug) {
     }
     requestAnimationFrame(updateNotches);
     const updateProgress = () => { const count = form.querySelectorAll('input:checked').length; progress.textContent = 'Отвечено: ' + count + ' из ' + questions.length; };
-    form.addEventListener('change', () => { updateProgress(); message.textContent = ''; }); updateProgress();
-    form.addEventListener('submit', event => {
-        event.preventDefault();
+    const saveAttempt = submitted => {
+        const answers = questions.map((_, index) => {
+            const selected = form.querySelector('input[name="question-' + index + '"]:checked');
+            return selected ? Number(selected.value) : null;
+        });
+        window.EthnoProgress?.saveAttempt(slug, answers, submitted);
+        updateStorageNotice();
+    };
+    form.addEventListener('change', () => { updateProgress(); message.textContent = ''; saveAttempt(false); }); updateProgress();
+    const showResult = (restoring = false) => {
         const fields = [...form.querySelectorAll('fieldset')];
         const missing = fields.find(field => !field.querySelector('input:checked'));
         if (missing) { message.textContent = 'Ответь на все вопросы, чтобы увидеть результат.'; missing.querySelector('input').focus(); return; }
@@ -169,11 +186,22 @@ function renderQuiz(container, slug) {
         });
         result.hidden = false; result.textContent = 'Результат: ' + score + ' из ' + questions.length + '. ' + (score === questions.length ? 'Отлично! Все ответы верны.' : 'Посмотри ответы ниже и попробуй ещё раз.');
         if (window.EthnoProgress) {
-            const completed = EthnoProgress.saveResult(slug, score);
+            if (!restoring) saveAttempt(true);
+            const completed = restoring ? EthnoProgress.completedCount() : EthnoProgress.saveResult(slug, score);
+            updateStorageNotice();
             achievement.hidden = false;
             achievement.textContent = completed === Object.keys(QUIZZES).length ? 'Получить именной сертификат' : 'Мой прогресс: ' + completed + ' из ' + Object.keys(QUIZZES).length;
         }
-        submit.hidden = true; retry.hidden = false; message.textContent = ''; result.tabIndex = -1; result.focus();
+        submit.hidden = true; retry.hidden = false; message.textContent = ''; result.tabIndex = -1;
+        if (!restoring) result.focus();
+    };
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        showResult();
     });
-    retry.addEventListener('click', () => { renderQuiz(container, slug); container.querySelector('h2').tabIndex = -1; container.querySelector('h2').focus(); });
+    if (attempt?.submitted) showResult(true);
+    retry.addEventListener('click', () => {
+        window.EthnoProgress?.saveAttempt(slug, questions.map(() => null));
+        renderQuiz(container, slug); container.querySelector('h2').tabIndex = -1; container.querySelector('h2').focus();
+    });
 }
