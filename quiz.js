@@ -184,6 +184,8 @@ function renderQuiz(container, slug) {
             field.querySelectorAll('input').forEach(input => { input.disabled = true; if (input.value === '0') input.closest('label').classList.add('is-correct'); else if (input.checked) input.closest('label').classList.add('is-wrong'); });
             const feedback = field.querySelector('.quiz-feedback'); feedback.hidden = false; feedback.textContent = correct ? 'Твой ответ верный.' : 'Твой ответ неверный. Правильный ответ: ' + questions[index][1] + '.'; feedback.classList.toggle('is-wrong', !correct);
         });
+        const ratio = score / questions.length;
+        result.classList.add(ratio >= 0.8 ? 'is-high' : ratio >= 0.5 ? 'is-medium' : 'is-low');
         result.hidden = false; result.textContent = 'Результат: ' + score + ' из ' + questions.length + '. ' + (score === questions.length ? 'Отлично! Все ответы верны.' : 'Посмотри ответы ниже и попробуй ещё раз.');
         if (window.EthnoProgress) {
             if (!restoring) saveAttempt(true);

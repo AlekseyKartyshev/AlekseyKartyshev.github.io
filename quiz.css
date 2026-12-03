@@ -23,7 +23,10 @@
 .quiz-option:has(input:disabled) { cursor: default; opacity: 1; }
 .quiz-feedback { margin: 15px 0 0; color: #c9ecc4; font-weight: 700; line-height: 1.5; }
 .quiz-feedback.is-wrong { color: #ffd1bc; }
-.quiz-result { margin: 25px 0 10px; padding: 22px 26px; border: 1px solid #efb683; border-radius: 14px; background: #765039; font-size: 21px; font-weight: 700; line-height: 1.45; }
+.quiz-result { margin: 25px 0 10px; padding: 22px 26px; border: 1px solid #e7dcc7; border-radius: 14px; background: #304638; font-size: 21px; font-weight: 700; line-height: 1.45; }
+.quiz-result.is-high { background: #28543d; border-color: #9bd8aa; color: #e6f6e8; }
+.quiz-result.is-medium { background: #5b5129; border-color: #e1cc7d; color: #fff4c9; }
+.quiz-result.is-low { background: #633e3b; border-color: #e4aba1; color: #ffe7df; }
 .quiz-message { color: #ffd1bc; font-weight: 700; }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 28px; }
 .quiz-submit { border: 0; cursor: pointer; }
