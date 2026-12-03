@@ -189,10 +189,11 @@ function renderQuiz(container, slug) {
         result.hidden = false; result.textContent = 'Результат: ' + score + ' из ' + questions.length + '. ' + (score === questions.length ? 'Отлично! Все ответы верны.' : 'Посмотри ответы ниже и попробуй ещё раз.');
         if (window.EthnoProgress) {
             if (!restoring) saveAttempt(true);
-            const completed = restoring ? EthnoProgress.completedCount() : EthnoProgress.saveResult(slug, score);
+            if (!restoring) EthnoProgress.saveResult(slug, score);
+            const perfect = EthnoProgress.perfectCount();
             updateStorageNotice();
             achievement.hidden = false;
-            achievement.textContent = completed === Object.keys(QUIZZES).length ? 'Получить именной сертификат' : 'Мой прогресс: ' + completed + ' из ' + Object.keys(QUIZZES).length;
+            achievement.textContent = EthnoProgress.isComplete() ? 'Получить именной сертификат' : 'На максимальный балл: ' + perfect + ' из ' + Object.keys(QUIZZES).length;
         }
         submit.hidden = true; retry.hidden = false; message.textContent = ''; result.tabIndex = -1;
         if (!restoring) result.focus();

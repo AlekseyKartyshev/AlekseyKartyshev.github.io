@@ -2,6 +2,7 @@
 (() => {
     'use strict';
     const STORAGE_KEY = 'ethnokarta.progress.v1';
+    const DEFAULT_NAME = 'Фамилия Имя';
     const TEMPLATE_URL = new URL('assets/certificate-template.png', document.currentScript.src).href;
     const $ = id => document.getElementById(id);
     let peoples = [], state = { results: {}, attempts: {}, name: '', nameDraft: '' }, storageAvailable = true;
@@ -69,14 +70,15 @@
 
     function completedCount() { return peoples.filter(({ slug }) => state.results[slug]).length; }
     function isTestComplete(slug) { return Object.hasOwn(state.results, slug); }
+    function perfectCount() { return peoples.filter(({ slug }) => state.results[slug]?.score === QUIZZES[slug].length).length; }
     function hasProgress() {
         return completedCount() > 0 || Object.values(state.attempts).some(attempt => attempt.answers.some(answer => answer !== null));
     }
-    function isComplete() { return peoples.length > 0 && completedCount() === peoples.length; }
+    function isComplete() { return peoples.length > 0 && perfectCount() === peoples.length; }
     function canGenerate() { return previewMode || isComplete(); }
     function updateSummary() {
-        const count = completedCount();
-        $('courseProgressText').textContent = 'Пройдено тестов: ' + count + ' из ' + peoples.length + (isComplete() ? '. Твой сертификат уже доступен!' : '. Продолжай знакомство с народами России.');
+        const count = perfectCount();
+        $('courseProgressText').textContent = 'На максимальный балл: ' + count + ' из ' + peoples.length + (isComplete() ? '. Твой сертификат уже доступен!' : '. Для сертификата реши все тесты без ошибок.');
         $('courseProgressBar').max = peoples.length;
         $('courseProgressBar').value = count;
         $('courseCertificateLink').textContent = isComplete() ? 'Получить сертификат' : 'Мой прогресс';
@@ -116,7 +118,7 @@
         const previous = state.results[slug];
         state.results[slug] = {
             score: Math.max(previous?.score ?? 0, score), total: QUIZZES[slug].length,
-            completedAt: previous?.completedAt || new Date().toISOString()
+            completedAt: !previous || score > previous.score ? new Date().toISOString() : previous.completedAt
         };
         persist(); updateSummary();
         window.dispatchEvent(new Event('ethnokarta:progress'));
@@ -212,19 +214,34 @@
         return true;
     }
 
+    function useDefaultNameOnClose() {
+        if (location.hash !== '#/certificate' || !canGenerate()) return;
+        if (previewMode) {
+            if (validName(previewName)) return;
+            previewName = DEFAULT_NAME;
+        } else {
+            if (storageAvailable) state = readState();
+            if (!isComplete() || state.name) return;
+            state.name = DEFAULT_NAME;
+            if (!state.nameDraft) state.nameDraft = DEFAULT_NAME;
+            persist();
+        }
+        render();
+    }
+
     function render() {
         updateSummary();
         $('certificateStatus').textContent = isComplete()
-            ? 'Все ' + peoples.length + ' тестов пройдены! Получи сертификат, впиши имя и фамилию и сохрани готовую картинку.'
-            : 'Пройдено ' + completedCount() + ' из ' + peoples.length + ' тестов. Для сертификата ответь на все вопросы в каждом тесте и нажми «Проверить ответы». Можно проходить в любом порядке и улучшать результат.';
+            ? 'Все ' + peoples.length + ' тестов решены на максимальный балл! Получи сертификат и укажи имя и фамилию. Если закрыть окно, на сертификате будет «Фамилия Имя» — это можно изменить позже.'
+            : 'На максимальный балл решено ' + perfectCount() + ' из ' + peoples.length + ' тестов. Для сертификата нужно правильно ответить на каждый вопрос во всех тестах. Можно повторять попытки — сохраняется лучший результат.';
         $('certificatePreviewNotice').hidden = !previewMode;
         $('certificateChecklist').replaceChildren();
         for (const { slug, name } of peoples) {
             const result = state.results[slug];
             const link = document.createElement('a'); link.href = '#/test/' + slug;
-            link.className = 'certificate-test' + (result ? ' is-complete' : '');
+            link.className = 'certificate-test' + (result?.score === QUIZZES[slug].length ? ' is-complete' : '');
             const title = document.createElement('span'); title.textContent = name;
-            const status = document.createElement('span'); status.textContent = result ? 'Пройдено · ' + result.score + ' из ' + result.total : 'Пройти тест';
+            const status = document.createElement('span'); status.textContent = result ? 'Лучший результат · ' + result.score + ' из ' + result.total : 'Пройти тест';
             link.append(title, status); $('certificateChecklist').append(link);
         }
         $('certificateOpen').hidden = !canGenerate();
@@ -265,6 +282,7 @@
         for (const id of ['courseProgressReset', 'certificateProgressReset']) $(id)?.addEventListener('click', resetProgress);
         $('certificateOpen').addEventListener('click', openDialog);
         $('certificateClose').addEventListener('click', () => $('certificateDialog').close());
+        $('certificateDialog').addEventListener('close', useDefaultNameOnClose);
         $('certificateName').addEventListener('input', () => {
             if (previewMode) { previewName = $('certificateName').value; return; }
             if (storageAvailable) state = readState();
@@ -319,6 +337,6 @@
         });
     }
 
-    window.EthnoProgress = { init, saveResult, getAttempt, saveAttempt, completedCount, isTestComplete, isStorageAvailable: () => storageAvailable, render, leaveCertificate };
+    window.EthnoProgress = { init, saveResult, getAttempt, saveAttempt, completedCount, perfectCount, isComplete, isTestComplete, isStorageAvailable: () => storageAvailable, render, leaveCertificate };
     window.previewCertificate = previewCertificate;
 })();
