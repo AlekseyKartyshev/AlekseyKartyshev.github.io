@@ -1,0 +1,255 @@
+/* Certificates are drawn locally; console previews never change quiz progress. */
+(() => {
+    'use strict';
+    const STORAGE_KEY = 'ethnokarta.progress.v1';
+    const TEMPLATE_URL = new URL('assets/certificate-template.png', document.currentScript.src).href;
+    const $ = id => document.getElementById(id);
+    let peoples = [], state = { results: {}, name: '' }, storageAvailable = true;
+    let previewMode = false, previewName = '', certificateCanvas = null, certificateName = '';
+    let generation = 0, templatePromise;
+
+    function cleanName(value) {
+        return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim().replace(/\s+/g, ' ') : '';
+    }
+
+    function validName(name) {
+        return name.length <= 80 && name.split(' ').length >= 2 && /^[\p{L}\p{M}]+(?:[ '\u2019\u02bc-][\p{L}\p{M}]+)*$/u.test(name);
+    }
+
+    function readState() {
+        let raw;
+        try { raw = localStorage.getItem(STORAGE_KEY); }
+        catch { storageAvailable = false; return state; }
+        try {
+            const stored = JSON.parse(raw);
+            const name = cleanName(stored?.name);
+            const next = { results: {}, name: validName(name) ? name : '' };
+            for (const { slug } of peoples) {
+                const result = stored?.results?.[slug];
+                if (result && Number.isInteger(result.score) && result.score >= 0 && result.score <= QUIZZES[slug].length && result.total === QUIZZES[slug].length && typeof result.completedAt === 'string' && Number.isFinite(Date.parse(result.completedAt))) {
+                    next.results[slug] = { score: result.score, total: result.total, completedAt: result.completedAt };
+                }
+            }
+            return next;
+        } catch { return { results: {}, name: '' }; }
+    }
+
+    function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageAvailable = true; }
+        catch { storageAvailable = false; }
+    }
+
+    function completedCount() { return peoples.filter(({ slug }) => state.results[slug]).length; }
+    function isComplete() { return peoples.length > 0 && completedCount() === peoples.length; }
+    function canGenerate() { return previewMode || isComplete(); }
+    function updateSummary() {
+        const count = completedCount();
+        $('courseProgressText').textContent = 'Пройдено тестов: ' + count + ' из ' + peoples.length + (isComplete() ? '. Твой сертификат уже доступен!' : '. Продолжай знакомство с народами России.');
+        $('courseProgressBar').max = peoples.length;
+        $('courseProgressBar').value = count;
+        $('courseCertificateLink').textContent = isComplete() ? 'Получить сертификат' : 'Мой прогресс';
+        $('certificateStorageNotice').hidden = storageAvailable;
+    }
+
+    function saveResult(slug, score) {
+        if (!peoples.some(people => people.slug === slug) || !Number.isInteger(score) || score < 0 || score > QUIZZES[slug].length) return completedCount();
+        if (storageAvailable) state = readState();
+        const wasComplete = isComplete();
+        const previous = state.results[slug];
+        state.results[slug] = {
+            score: Math.max(previous?.score ?? 0, score), total: QUIZZES[slug].length,
+            completedAt: previous?.completedAt || new Date().toISOString()
+        };
+        persist(); updateSummary();
+        if (!wasComplete && isComplete()) requestAnimationFrame(() => openDialog());
+        return completedCount();
+    }
+
+    function loadTemplate() {
+        if (!templatePromise) templatePromise = new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = () => {
+                templatePromise = null;
+                reject(new Error('Не удалось загрузить шаблон сертификата. Обнови страницу и попробуй ещё раз.'));
+            };
+            image.src = TEMPLATE_URL;
+        });
+        return templatePromise;
+    }
+
+    function completionDate() {
+        return previewMode ? new Date() : new Date(Math.max(...peoples.map(({ slug }) => Date.parse(state.results[slug].completedAt))));
+    }
+
+    async function makeCertificate(name, date) {
+        const image = await loadTemplate();
+        await document.fonts.ready;
+        const canvas = document.createElement('canvas');
+        // Coordinates use the supplied 1491 × 1055 design, independent of file size.
+        canvas.width = image.naturalWidth * 2;
+        canvas.height = image.naturalHeight * 2;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('В этом браузере недоступна генерация изображения.');
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        ctx.scale(canvas.width / 1491, canvas.height / 1055);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#103e2b';
+        let size = 56;
+        do { ctx.font = `bold ${size}px Georgia, 'Times New Roman', serif`; }
+        while (ctx.measureText(name).width > 1050 && --size > 14);
+        ctx.fillText(name, 745.5, 446);
+        ctx.fillStyle = '#151d17';
+        ctx.font = "28px Georgia, 'Times New Roman', serif";
+        ctx.fillText(new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date), 1175, 833);
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', 'Сертификат проекта «Этнокарта»: ' + name);
+        return canvas;
+    }
+
+    function clearDocument() {
+        generation++;
+        certificateCanvas = null;
+        certificateName = '';
+        $('certificateDocument').replaceChildren();
+        $('certificateDocument').hidden = true;
+        $('certificateActions').hidden = true;
+        $('certificateRenderError').textContent = '';
+    }
+
+    async function showCertificate(name) {
+        clearDocument();
+        const current = generation;
+        $('certificateRenderError').textContent = 'Создаём сертификат…';
+        try {
+            const canvas = await makeCertificate(name, completionDate());
+            if (current !== generation || !canGenerate()) return null;
+            certificateCanvas = canvas;
+            certificateName = name;
+            $('certificateDocument').replaceChildren(canvas);
+            $('certificateDocument').hidden = false;
+            $('certificateActions').hidden = false;
+            $('certificateRenderError').textContent = '';
+            return canvas;
+        } catch (error) {
+            if (current === generation) $('certificateRenderError').textContent = error.message;
+            return null;
+        }
+    }
+
+    function openDialog() {
+        if (!canGenerate()) return false;
+        if (location.hash !== '#/certificate') {
+            window.addEventListener('hashchange', () => openDialog(), { once: true });
+            location.hash = '#/certificate';
+            return true;
+        }
+        $('certificateName').value = previewMode ? previewName : state.name;
+        $('certificateName').removeAttribute('aria-invalid');
+        $('certificateNameError').textContent = '';
+        if (!$('certificateDialog').open) $('certificateDialog').showModal();
+        $('certificateName').focus();
+        return true;
+    }
+
+    function render() {
+        updateSummary();
+        $('certificateStatus').textContent = isComplete()
+            ? 'Все ' + peoples.length + ' тестов пройдены! Получи сертификат, впиши имя и фамилию и сохрани готовую картинку.'
+            : 'Пройдено ' + completedCount() + ' из ' + peoples.length + ' тестов. Для сертификата ответь на все вопросы в каждом тесте и нажми «Проверить ответы». Можно проходить в любом порядке и улучшать результат.';
+        $('certificatePreviewNotice').hidden = !previewMode;
+        $('certificateChecklist').replaceChildren();
+        for (const { slug, name } of peoples) {
+            const result = state.results[slug];
+            const link = document.createElement('a'); link.href = '#/test/' + slug;
+            link.className = 'certificate-test' + (result ? ' is-complete' : '');
+            const title = document.createElement('span'); title.textContent = name;
+            const status = document.createElement('span'); status.textContent = result ? 'Пройдено · ' + result.score + ' из ' + result.total : 'Пройти тест';
+            link.append(title, status); $('certificateChecklist').append(link);
+        }
+        $('certificateOpen').hidden = !canGenerate();
+        $('certificateOpen').textContent = (previewMode ? previewName : state.name) ? 'Изменить имя' : 'Получить сертификат';
+        clearDocument();
+        const name = previewMode ? previewName : state.name;
+        if (canGenerate() && name) void showCertificate(name);
+    }
+
+    function leaveCertificate() {
+        previewMode = false;
+        previewName = '';
+        if ($('certificateDialog').open) $('certificateDialog').close();
+        clearDocument();
+    }
+
+    async function previewCertificate(firstName = '', lastName = '') {
+        const name = cleanName([firstName, lastName].filter(Boolean).join(' '));
+        if (name && !validName(name)) throw new Error('Укажи имя и фамилию (до 80 символов).');
+        previewMode = true;
+        previewName = name;
+        if (location.hash !== '#/certificate') {
+            await new Promise(resolve => {
+                window.addEventListener('hashchange', resolve, { once: true });
+                location.hash = '#/certificate';
+            });
+        }
+        render();
+        if (!previewName) { openDialog(); return null; }
+        const canvas = await showCertificate(previewName);
+        if (canvas) $('certificateDocument').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return canvas;
+    }
+
+    function init(list) {
+        peoples = list;
+        state = readState(); updateSummary();
+        $('certificateOpen').addEventListener('click', openDialog);
+        $('certificateClose').addEventListener('click', () => $('certificateDialog').close());
+        $('certificateForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            if (!canGenerate()) { $('certificateDialog').close(); render(); return; }
+            const name = cleanName($('certificateName').value);
+            if (!validName(name)) {
+                $('certificateNameError').textContent = 'Введи имя и фамилию, разделённые пробелом (до 80 символов). Допустимы буквы, дефисы и апострофы.';
+                $('certificateName').setAttribute('aria-invalid', 'true'); $('certificateName').focus(); return;
+            }
+            if (previewMode) previewName = name;
+            else { state.name = name; persist(); updateSummary(); }
+            $('certificateDialog').close();
+            if (location.hash !== '#/certificate') {
+                await new Promise(resolve => {
+                    window.addEventListener('hashchange', resolve, { once: true });
+                    location.hash = '#/certificate';
+                });
+            }
+            const canvas = await showCertificate(name);
+            if (canvas) {
+                $('certificateDocument').tabIndex = -1; $('certificateDocument').focus({ preventScroll: true });
+                $('certificateDocument').scrollIntoView({ block: 'center', behavior: 'smooth' });
+                $('certificateOpen').textContent = 'Изменить имя';
+            }
+        });
+        $('certificateDownload').addEventListener('click', async () => {
+            if (!canGenerate() || !certificateCanvas) return;
+            const canvas = certificateCanvas, name = certificateName;
+            try {
+                const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Не удалось сохранить сертификат. Попробуй ещё раз.')), 'image/png'));
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a'); link.href = url;
+                link.download = 'Этнокарта — ' + name + '.png';
+                document.body.append(link); link.click(); link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 30000);
+            } catch { $('certificateRenderError').textContent = 'Не удалось скачать PNG. Открой сайт через локальный сервер или воспользуйся печатью в PDF.'; }
+        });
+        $('certificatePrint').addEventListener('click', () => { if (canGenerate() && certificateCanvas) window.print(); });
+        window.addEventListener('storage', event => {
+            if (event.key !== STORAGE_KEY && event.key !== null) return;
+            state = readState(); updateSummary();
+            if (!canGenerate() && $('certificateDialog').open) $('certificateDialog').close();
+            if (!$('certificatePage').hidden) render();
+        });
+    }
+
+    window.EthnoProgress = { init, saveResult, render, leaveCertificate };
+    window.previewCertificate = previewCertificate;
+})();

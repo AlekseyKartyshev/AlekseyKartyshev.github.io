@@ -133,7 +133,8 @@ function renderQuiz(container, slug) {
     const submit = document.createElement('button'); submit.className = 'site-button quiz-submit'; submit.type = 'submit'; submit.textContent = 'Проверить ответы';
     const retry = document.createElement('button'); retry.className = 'slide-control'; retry.type = 'button'; retry.textContent = 'Пройти ещё раз'; retry.hidden = true;
     const message = document.createElement('p'); message.className = 'quiz-message'; message.setAttribute('role', 'alert');
-    actions.append(submit, retry); form.append(result, message, actions); container.append(form);
+    const achievement = document.createElement('a'); achievement.className = 'slide-control'; achievement.href = '#/certificate'; achievement.hidden = true;
+    actions.append(submit, retry, achievement); form.append(result, message, actions); container.append(form);
     const updateNotches = () => {
         form.querySelectorAll('.quiz-question').forEach(field => {
             const legend = field.querySelector('.quiz-legend');
@@ -167,6 +168,11 @@ function renderQuiz(container, slug) {
             const feedback = field.querySelector('.quiz-feedback'); feedback.hidden = false; feedback.textContent = correct ? 'Твой ответ верный.' : 'Твой ответ неверный. Правильный ответ: ' + questions[index][1] + '.'; feedback.classList.toggle('is-wrong', !correct);
         });
         result.hidden = false; result.textContent = 'Результат: ' + score + ' из ' + questions.length + '. ' + (score === questions.length ? 'Отлично! Все ответы верны.' : 'Посмотри ответы ниже и попробуй ещё раз.');
+        if (window.EthnoProgress) {
+            const completed = EthnoProgress.saveResult(slug, score);
+            achievement.hidden = false;
+            achievement.textContent = completed === Object.keys(QUIZZES).length ? 'Получить именной сертификат' : 'Мой прогресс: ' + completed + ' из ' + Object.keys(QUIZZES).length;
+        }
         submit.hidden = true; retry.hidden = false; message.textContent = ''; result.tabIndex = -1; result.focus();
     });
     retry.addEventListener('click', () => { renderQuiz(container, slug); container.querySelector('h2').tabIndex = -1; container.querySelector('h2').focus(); });

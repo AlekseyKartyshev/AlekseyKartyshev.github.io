@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Узоры России — народы и культуры</title>
+    <title>Этнокарта — народы и культуры</title>
     <meta name="description"
         content="Познакомься с народами России: интерактивная карта, презентации о культуре и традициях, тесты для проверки знаний.">
     <link rel="stylesheet" href="quiz.css">
@@ -3238,6 +3238,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             pointer-events: none
         }
     </style>
+    <link rel="stylesheet" href="certificate.css">
 </head>
 
 <body>
@@ -3250,21 +3251,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path
                 d="M1030 789C1176 808 1200 1060 1394 859S1491 599 1660 559L1660 683C1542 678 1542 774 1423 923S1224 1001 1167 913S1115 822 1030 789Z" />
         </svg></div>
-    <header id="siteHeader" class="site-header"><a class="site-brand" href="#/" aria-label="Узоры России — главная"><svg
+    <header id="siteHeader" class="site-header"><a class="site-brand" href="#/" aria-label="Этнокарта — главная"><svg
                 class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                 <path
                     d="M20 2 29 11 38 20 29 29 20 38 11 29 2 20 11 11Z M20 10 30 20 20 30 10 20Z M20 16 24 20 20 24 16 20Z"
                     stroke="currentColor" stroke-width="2" />
                 <path d="M20 2V10M38 20H30M20 38V30M2 20H10" stroke="currentColor" stroke-width="2" />
-            </svg><span>Узоры России</span></a>
+            </svg><span>Этнокарта</span></a>
         <nav class="site-nav" aria-label="Основная навигация"><a id="navHome" href="#/"
-                aria-current="page">Главная</a><a id="navMap" href="#/map">Карта</a></nav>
+                aria-current="page">Главная</a><a id="navMap" href="#/map">Карта</a><a id="navCertificate" href="#/certificate">Сертификат</a></nav>
     </header>
     <main id="homePage" class="site-page" aria-labelledby="homeTitle">
         <section class="home-hero">
             <div>
                 <div class="site-kicker">Путешествие с Узориком</div>
-                <h1 id="homeTitle" tabindex="-1">Узоры<br><em>России</em></h1>
+                <h1 id="homeTitle" tabindex="-1">Этнокарта</h1>
                 <p class="hero-copy">Познакомься с народами России: узнай об их жизни и традициях, найди места
                     проживания на карте и проверь свои знания.</p>
                 <div class="site-actions"><a class="site-button" href="#peoples">Выбрать народ <span
@@ -3285,6 +3286,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <p class="journey-note">Для всех десяти народов доступны презентации и тесты.</p>
             </div>
         </section>
+        <section class="course-progress" aria-labelledby="courseProgressTitle">
+            <div><div class="site-kicker">Твои достижения</div>
+                <h2 id="courseProgressTitle">10 народов — одно большое путешествие</h2>
+                <p id="courseProgressText" aria-live="polite"></p>
+                <progress id="courseProgressBar" max="10" value="0" aria-label="Пройдено тестов"></progress>
+                <p class="progress-note">Заверши все тесты и получи именной сертификат. Прогресс хранится в этом браузере.</p>
+            </div>
+            <a id="courseCertificateLink" class="site-button secondary" href="#/certificate">Мой прогресс</a>
+        </section>
         <section id="peoples" class="catalog" aria-labelledby="catalogTitle">
             <div class="catalog-heading">
                 <h2 id="catalogTitle">Народы России</h2><span>10 народов · 10 историй</span>
@@ -3297,8 +3307,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <p>Исследуй карту: выбери номер, приблизь место проживания и узнай больше о народе.</p>
             </div><a class="site-button secondary" href="#/map">Перейти к карте <span aria-hidden="true">↗</span></a>
         </section>
-        <footer class="site-footer"><span>Узоры России · знакомство с народами и культурами</span><span>Учимся видеть
+        <footer class="site-footer"><span>Этнокарта · знакомство с народами и культурами</span><span>Учимся видеть
                 больше</span></footer>
+    </main>
+    <main id="certificatePage" class="site-page certificate-page" hidden aria-labelledby="certificateTitle">
+        <div class="site-kicker">Твои достижения</div>
+        <h1 id="certificateTitle" class="learning-title" tabindex="-1">Именной сертификат</h1>
+        <p id="certificateStatus" class="certificate-intro" aria-live="polite"></p>
+        <p id="certificateStorageNotice" class="certificate-notice" role="status" hidden>Браузер не разрешает сохранить прогресс. Он доступен до закрытия страницы. Скачай сертификат, когда завершишь тесты.</p>
+        <section id="certificateChecklist" class="certificate-checklist" aria-label="Прогресс по всем тестам"></section>
+        <p id="certificatePreviewNotice" class="certificate-notice" hidden>Предпросмотр из консоли. Реальный прогресс не изменяется.</p>
+        <button id="certificateOpen" class="site-button" type="button" hidden>Получить сертификат</button>
+        <p id="certificateRenderError" class="certificate-notice" role="alert"></p>
+        <dialog id="certificateDialog" class="certificate-dialog" aria-labelledby="certificateDialogTitle">
+        <form id="certificateForm" class="certificate-form">
+            <div class="certificate-dialog-heading"><h2 id="certificateDialogTitle">Твой именной сертификат</h2><button id="certificateClose" class="slide-control" type="button" aria-label="Закрыть окно">Закрыть</button></div>
+            <label for="certificateName">Имя и фамилия для сертификата</label>
+            <p id="certificateNameHint" class="progress-note">Введи имя так, как оно должно быть написано в сертификате.</p>
+            <div class="certificate-name-row"><input id="certificateName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="certificateNameHint certificateNameError" placeholder="Например, Александра Иванова">
+                <button class="site-button" type="submit">Создать сертификат</button></div>
+            <p id="certificateNameError" class="certificate-notice" role="alert"></p>
+        </form>
+        </dialog>
+        <article id="certificateDocument" class="certificate-document" aria-label="Твой сертификат" hidden></article>
+        <div id="certificateActions" class="site-actions certificate-actions" hidden>
+            <button id="certificateDownload" class="site-button" type="button">Скачать PNG</button>
+            <button id="certificatePrint" class="site-button secondary" type="button">Печать / сохранить PDF</button>
+            <p class="progress-note">Для PDF выбери «Сохранить как PDF» в окне печати. Формат — A4, альбомный.</p>
+        </div>
+        <a class="text-link" href="#peoples">К народам и тестам</a>
     </main>
     <main id="learningPage" class="site-page learning-page" hidden aria-labelledby="learningTitle">
         <nav class="learning-breadcrumb" aria-label="Хлебные крошки"><a href="#/">Главная</a><span
@@ -3567,6 +3604,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </main>
     </div>
     <script src="quiz.js"></script>
+    <script src="certificate.js"></script>
     <script>
         (() => {
             'use strict'; const NS = 'http://www.w3.org/2000/svg';
@@ -3659,6 +3697,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             // Hash routes work both offline and on a static server.
             const PEOPLE_SLUGS = ['shortsy', 'besermyane', 'yupik', 'nanaytsy', 'tubalary', 'vod', 'nivkhi', 'setu', 'udegeytsy', 'itelmeny'];
+            EthnoProgress.init(PEOPLE_SLUGS.map((slug, i) => ({ slug, name: PEOPLES[i].name })));
             const PEOPLE_LOCATIONS = ['Горная Шория · Кузбасс, Хакасия и Алтай', 'Удмуртия · бассейн Чепцы', 'Чукотка · побережье Чукотского полуострова', 'Приамурье · Хабаровский и Приморский края', 'Север Республики Алтай', 'Ленинградская область · Санкт-Петербург', 'Нижний Амур · Сахалин', 'Псковская область · Печорский район', 'Сихотэ-Алинь · Приморье и Приамурье', 'Западная Камчатка · Магаданская область'];
             function lessonURL(i, stage = 'presentation') { return '#/' + stage + '/' + PEOPLE_SLUGS[i] }
             function renderHome() {
@@ -3761,22 +3800,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     $('learningCaption').textContent = 'Вопросы составлены по материалам презентации.';
                     renderQuiz($('quiz'), PEOPLE_SLUGS[i]);
                 }
-                document.title = name + ' — ' + (isTest ? 'тест' : 'презентация') + ' · Узоры России';
+                document.title = name + ' — ' + (isTest ? 'тест' : 'презентация') + ' · Этнокарта';
             }
             function renderRoute() {
                 const hash = location.hash, parts = hash.replace(/^#\/?/, '').split('/'), route = parts[0] || 'home', index = PEOPLE_SLUGS.indexOf(parts[1]);
-                let page = route === 'map' ? 'map' : (route === 'presentation' || route === 'test') && index >= 0 ? 'learning' : 'home';
+                let page = route === 'certificate' ? 'certificate' : route === 'map' ? 'map' : (route === 'presentation' || route === 'test') && index >= 0 ? 'learning' : 'home';
                 if (route === 'map' && parts[1] && index < 0) page = 'home';
                 cancelAnimationFrame(viewAnimation);
                 document.body.classList.toggle('map-view', page === 'map');
                 $('homePage').hidden = page !== 'home'; $('mapPage').hidden = page !== 'map'; $('learningPage').hidden = page !== 'learning';
-                for (const [id, active] of [['navHome', page === 'home'], ['navMap', page === 'map']]) { if (active) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current') }
-                if (page === 'learning') showLearning(index, route); else document.title = page === 'map' ? 'Карта народов · Узоры России' : 'Узоры России — народы и культуры';
+                $('certificatePage').hidden = page !== 'certificate';
+                for (const [id, active] of [['navHome', page === 'home'], ['navMap', page === 'map'], ['navCertificate', page === 'certificate']]) { if (active) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current') }
+                if (page === 'learning') showLearning(index, route); else document.title = page === 'map' ? 'Карта народов · Этнокарта' : 'Этнокарта — народы и культуры';
+                if (page === 'certificate') { EthnoProgress.render(); document.title = 'Именной сертификат · Этнокарта' }
+                else EthnoProgress.leaveCertificate();
                 if (page === 'map') requestAnimationFrame(() => { if (index >= 0) selectPeople(index); else if (selectedPeople !== null) animateView(focusBounds(selectedPeople)); else updateSymbols() });
                 if (hash === '#peoples' && page === 'home') { $('peoples').scrollIntoView({ block: 'start' }); $('catalogTitle').setAttribute('tabindex', '-1'); $('catalogTitle').focus({ preventScroll: true }) } else {
                     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                     if (page === 'learning') $('learningTitle').focus({ preventScroll: true });
                     else if (page === 'home') $('homeTitle').focus({ preventScroll: true });
+                    else if (page === 'certificate') $('certificateTitle').focus({ preventScroll: true });
                     if (page === 'learning' && route === 'presentation' && !$('slidePlayer').hidden) {
                         requestAnimationFrame(() => {
                             if (location.hash === hash && !$('learningPage').hidden && !$('slidePlayer').hidden)
