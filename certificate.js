@@ -69,6 +69,9 @@
 
     function completedCount() { return peoples.filter(({ slug }) => state.results[slug]).length; }
     function isTestComplete(slug) { return Object.hasOwn(state.results, slug); }
+    function hasProgress() {
+        return completedCount() > 0 || Object.values(state.attempts).some(attempt => attempt.answers.some(answer => answer !== null));
+    }
     function isComplete() { return peoples.length > 0 && completedCount() === peoples.length; }
     function canGenerate() { return previewMode || isComplete(); }
     function updateSummary() {
@@ -78,6 +81,32 @@
         $('courseProgressBar').value = count;
         $('courseCertificateLink').textContent = isComplete() ? 'Получить сертификат' : 'Мой прогресс';
         $('certificateStorageNotice').hidden = storageAvailable;
+        for (const id of ['courseProgressReset', 'certificateProgressReset']) {
+            const button = $(id);
+            if (button) button.disabled = !hasProgress();
+        }
+    }
+
+    function resetProgress() {
+        if (!window.confirm('Сбросить все результаты тестов и сохранённые ответы? Начатые тесты тоже будут очищены. Отменить сброс будет нельзя.')) return;
+        if (storageAvailable) state = readState();
+        const previous = state;
+        state = { ...state, results: {}, attempts: {} };
+        const saved = persist();
+        if (!saved) state = previous;
+        if (saved) {
+            leaveCertificate();
+            updateSummary();
+            window.dispatchEvent(new Event('ethnokarta:progress'));
+            window.dispatchEvent(new Event('ethnokarta:reset'));
+            if (!$('certificatePage').hidden) render();
+        } else updateSummary();
+        for (const id of ['courseResetStatus', 'certificateResetStatus']) {
+            const notice = $(id);
+            if (notice) notice.textContent = saved
+                ? 'Результаты и сохранённые ответы сброшены. Можно начать заново.'
+                : 'Не удалось сбросить результаты: браузер не разрешает изменить сохранения. Попробуйте ещё раз.';
+        }
     }
 
     function saveResult(slug, score) {
@@ -233,6 +262,7 @@
     function init(list) {
         peoples = list;
         state = readState(); updateSummary();
+        for (const id of ['courseProgressReset', 'certificateProgressReset']) $(id)?.addEventListener('click', resetProgress);
         $('certificateOpen').addEventListener('click', openDialog);
         $('certificateClose').addEventListener('click', () => $('certificateDialog').close());
         $('certificateName').addEventListener('input', () => {
@@ -280,8 +310,10 @@
         $('certificatePrint').addEventListener('click', () => { if (canGenerate() && certificateCanvas) window.print(); });
         window.addEventListener('storage', event => {
             if (event.key !== STORAGE_KEY && event.key !== null) return;
+            const hadProgress = hasProgress();
             state = readState(); updateSummary();
             window.dispatchEvent(new Event('ethnokarta:progress'));
+            if (hadProgress && !hasProgress()) window.dispatchEvent(new Event('ethnokarta:reset'));
             if (!canGenerate() && $('certificateDialog').open) $('certificateDialog').close();
             if (!$('certificatePage').hidden) render();
         });

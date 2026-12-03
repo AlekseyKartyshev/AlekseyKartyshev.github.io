@@ -3290,7 +3290,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             pointer-events: none
         }
     </style>
-    <link rel="stylesheet" href="certificate.css">
+    <link rel="stylesheet" href="certificate.css?v=5a7ace97fed4">
 </head>
 
 <body>
@@ -3345,7 +3345,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <progress id="courseProgressBar" max="10" value="0" aria-label="Пройдено тестов"></progress>
                 <p class="progress-note">Заверши все тесты и получи именной сертификат. Прогресс хранится в этом браузере.</p>
             </div>
-            <a id="courseCertificateLink" class="site-button secondary" href="#/certificate">Мой прогресс</a>
+            <div class="course-progress-actions">
+                <a id="courseCertificateLink" class="site-button secondary" href="#/certificate">Мой прогресс</a>
+                <button id="courseProgressReset" class="slide-control progress-reset" type="button" disabled>Сбросить весь прогресс</button>
+                <p id="courseResetStatus" class="progress-reset-status" role="status"></p>
+            </div>
         </section>
         <section id="peoples" class="catalog" aria-labelledby="catalogTitle">
             <div class="catalog-heading">
@@ -3386,6 +3390,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button id="certificateDownload" class="site-button" type="button">Скачать PNG</button>
             <button id="certificatePrint" class="site-button secondary" type="button">Печать / сохранить PDF</button>
             <p class="progress-note">Для PDF выбери «Сохранить как PDF» в окне печати. Формат — A4, альбомный.</p>
+        </div>
+        <div class="progress-reset-section">
+            <button id="certificateProgressReset" class="slide-control progress-reset" type="button" disabled>Сбросить весь прогресс</button>
+            <p id="certificateResetStatus" class="progress-reset-status" role="status"></p>
         </div>
         <a class="text-link" href="#peoples">К народам и тестам</a>
     </main>
@@ -3659,7 +3667,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </main>
     </div>
     <script src="quiz.js?v=bf5d1169a662"></script>
-    <script src="certificate.js?v=4fb6ac44a895"></script>
+    <script src="certificate.js?v=bf2b9a4023bd"></script>
     <script>
         (() => {
             'use strict'; const NS = 'http://www.w3.org/2000/svg';
@@ -3909,6 +3917,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
             renderHome();
             window.addEventListener('hashchange', renderRoute);
+            window.addEventListener('ethnokarta:reset', renderRoute);
             renderRoute();
             window.addEventListener('ethnokarta:progress', updateLearningProgress);
             updateLearningProgress();
