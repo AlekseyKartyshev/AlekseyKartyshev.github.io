@@ -9,7 +9,7 @@
     <title>Этнокарта — народы и культуры</title>
     <meta name="description"
         content="Познакомься с народами России: интерактивная карта, презентации о культуре и традициях, тесты для проверки знаний.">
-    <link rel="stylesheet" href="quiz.css?v=2481a032ad02">
+    <link rel="stylesheet" href="quiz.css?v=97a34cf93732">
     <style>
         :root {
             font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
@@ -42,13 +42,6 @@
 
         .head {
             padding: 24px 16px 16px
-        }
-
-        .eyebrow {
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: #72d8c4
         }
 
         .head h1 {
@@ -267,21 +260,6 @@
             stroke: #fff
         }
 
-        .status {
-            position: absolute;
-            top: 62px;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 1px solid #355568;
-            background: #11283cdd;
-            padding: 10px 16px;
-            border-radius: 30px;
-            pointer-events: none;
-            color: #d1e1e6;
-            font-size: 12px;
-            white-space: nowrap
-        }
-
         .notice {
             position: absolute;
             bottom: 24px;
@@ -399,12 +377,6 @@
             .topline {
                 padding: 12px;
                 font-size: 11px
-            }
-
-            .status {
-                top: 47px;
-                font-size: 10px;
-                padding: 8px
             }
 
             .canvas {
@@ -579,12 +551,6 @@
                 font-size: 15px
             }
 
-            .status {
-                max-width: 94%;
-                white-space: normal;
-                text-align: center
-            }
-
             .people-row {
                 padding: 8px
             }
@@ -653,14 +619,6 @@
         .people-info button {
             right: -3px;
             top: -8px
-        }
-
-        .people-info .card-kicker {
-            color: #77e0cd;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase
         }
 
         .people-info a {
@@ -734,14 +692,6 @@
 
         .map-tools [hidden] {
             display: none
-        }
-
-        .status {
-            top: 76px;
-            max-width: 92%;
-            white-space: normal;
-            text-align: center;
-            z-index: 2
         }
 
         .canvas {
@@ -857,10 +807,6 @@
             border-radius: 50%
         }
 
-        .card-hint {
-            color: #79dfca !important
-        }
-
         .people-info details {
             margin-top: 14px;
             color: #9bb3c1
@@ -925,11 +871,6 @@
 
             .map-tools .btn {
                 padding: 7px 9px
-            }
-
-            .status {
-                top: 62px;
-                font-size: 10px
             }
 
             .map-legend {
@@ -1060,14 +1001,6 @@
             border-bottom: 1px solid #28404c
         }
 
-        .site-kicker {
-            color: var(--accent);
-            font-weight: 750;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase
-        }
-
         .home-hero h1 {
             font-size: clamp(36px, 4.5vw, 60px);
             font-weight: 650;
@@ -1144,14 +1077,6 @@
             transform: rotate(45deg)
         }
 
-        .journey-heading {
-            font-size: 11px;
-            letter-spacing: 1.6px;
-            color: #a8c1c9;
-            text-transform: uppercase;
-            margin: 0 0 24px
-        }
-
         .journey-step {
             display: flex;
             gap: 15px;
@@ -1176,22 +1101,6 @@
             font-weight: 650
         }
 
-        .journey-step small {
-            display: block;
-            font-size: 11px;
-            color: #9bb4c0;
-            margin-top: 4px
-        }
-
-        .journey-note {
-            margin: 24px 0 0;
-            padding-top: 17px;
-            border-top: 1px solid #35515e;
-            color: #9bb4c0;
-            font-size: 11px;
-            line-height: 1.6
-        }
-
         .catalog {
             padding: 38px 0 45px;
             scroll-margin-top: 100px
@@ -1210,11 +1119,6 @@
             letter-spacing: -.8px;
             margin: 0;
             font-weight: 650
-        }
-
-        .catalog-heading span {
-            font-size: 11px;
-            color: #9bb4c0
         }
 
         .peoples-grid {
@@ -1318,7 +1222,8 @@
             gap: 20px;
             padding: 23px 0 28px;
             border-top: 1px solid #28404c;
-            font-size: 10px;
+            font-size: 16px;
+            line-height: 1.5;
             color: #839faa
         }
 
@@ -1379,7 +1284,8 @@
             align-items: center;
             gap: 9px;
             color: #8ea9b5;
-            font-size: 12px;
+            font-size: 16px;
+            line-height: 1.5;
             flex-wrap: wrap;
             margin-bottom: 32px
         }
@@ -1474,17 +1380,6 @@
             margin: 0
         }
 
-        .placeholder-badge {
-            display: inline-block;
-            font-size: 10px;
-            color: #ffd692;
-            background: #ffd1820c;
-            border: 1px solid #ffd18240;
-            border-radius: 20px;
-            padding: 6px 11px;
-            margin-top: 22px
-        }
-
         .learning-actions {
             display: flex;
             align-items: center;
@@ -1508,13 +1403,6 @@
 
         .text-link:hover {
             color: #8debd4
-        }
-
-        .learning-caption {
-            color: #819daa;
-            font-size: 11px;
-            line-height: 1.6;
-            margin: 19px 0 0
         }
 
         @media(min-width:1400px) {
@@ -1597,17 +1485,8 @@
                 padding: 19px 23px
             }
 
-            .journey-heading {
-                margin-bottom: 14px
-            }
-
             .journey-step {
                 margin: 12px 0
-            }
-
-            .journey-note {
-                margin-top: 16px;
-                padding-top: 12px
             }
 
             .hero-copy {
@@ -1681,12 +1560,6 @@
 
             .catalog-heading {
                 align-items: center
-            }
-
-            .catalog-heading span {
-                max-width: 95px;
-                text-align: right;
-                line-height: 1.5
             }
 
             .learning-actions>.site-button {
@@ -2067,25 +1940,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr)
         }
 
-        .site-kicker,
-        .eyebrow,
-        .journey-heading,
-        .catalog-heading>span,
         .people-card-top,
         .people-card-cta,
         .learning-step,
-        .placeholder-badge,
-        .people-info .card-kicker,
         .topline strong {
             font-family: var(--font-condensed);
             font-weight: 600;
             text-transform: uppercase
-        }
-
-        .site-kicker {
-            color: var(--cream);
-            font-size: 16px;
-            letter-spacing: 1.5px
         }
 
         .home-hero h1 {
@@ -2096,7 +1957,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             letter-spacing: -5px;
             text-transform: uppercase;
             color: var(--cream);
-            margin: 24px 0
+            margin: 0 0 24px
         }
 
         .home-hero h1 em {
@@ -2106,9 +1967,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         .hero-copy {
             color: #f1eadb;
-            font-size: 15px;
-            line-height: 1.8;
-            max-width: 480px;
+            font-size: clamp(20px, 2vw, 24px);
+            line-height: 1.5;
+            max-width: 36ch;
             text-shadow: 0 1px 10px #20352b80
         }
 
@@ -2161,20 +2022,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             rotate: 27deg
         }
 
-        .journey-heading {
-            color: var(--cream);
-            font-size: 18px;
-            letter-spacing: .7px;
-            margin-bottom: 22px
-        }
-
         .journey-step {
             color: var(--cream)
         }
 
         .journey-step span {
             font-family: var(--font-condensed);
-            font-size: 16px;
+            font-size: 18px;
             border-color: #e7dcc767;
             background: transparent;
             color: var(--cream)
@@ -2182,20 +2036,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         .journey-step b {
             font-family: var(--font-condensed);
-            font-size: 21px;
+            font-size: 24px;
             letter-spacing: .2px;
             font-weight: 600
-        }
-
-        .journey-step small {
-            color: #c6d0bf;
-            font-size: 12px
-        }
-
-        .journey-note {
-            color: #c6d0bf;
-            border-top-color: #e7dcc738;
-            font-size: 12px
         }
 
         .catalog-heading h2 {
@@ -2205,12 +2048,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             letter-spacing: -1.3px;
             text-transform: uppercase;
             color: var(--cream)
-        }
-
-        .catalog-heading span {
-            color: #d0d6c5;
-            font-size: 15px;
-            letter-spacing: .5px
         }
 
         .peoples-grid {
@@ -2251,7 +2088,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         .people-card-top {
             color: #d7dccb;
-            font-size: 13px;
+            font-size: 16px;
             letter-spacing: .8px
         }
 
@@ -2272,9 +2109,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .people-card p {
-            font-size: 12px;
-            line-height: 1.65;
-            color: #cdd6c4
+            font-size: 18px;
+            line-height: 1.5;
+            color: #e7dcc7
         }
 
         .people-card-cta {
@@ -2388,24 +2225,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             color: #d1dac8
         }
 
-        .placeholder-badge {
-            font-size: 14px;
-            letter-spacing: .6px;
-            color: var(--cream);
-            background: #263b3080;
-            border-color: #e7dcc76b
-        }
-
         .text-link {
-            color: #dddcca
+            font-size: 18px;
+            line-height: 1.5;
+            color: #e7dcc7
         }
 
         .text-link:hover {
             color: #fff2dc
-        }
-
-        .learning-caption {
-            color: #c3ceb9
         }
 
         .app {
@@ -2415,12 +2242,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         aside {
             background: linear-gradient(155deg, #314a3cf5, #293f33fa);
             border-color: #e7dcc740
-        }
-
-        .eyebrow {
-            color: #d0dac6;
-            font-size: 13px;
-            letter-spacing: 1px
         }
 
         .head h1 {
@@ -2478,7 +2299,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .info-empty {
-            color: #cfdbc6;
+            color: #e7dcc7;
+            font-size: 18px;
+            line-height: 1.5;
             background: #e7dcc709;
             border-color: #e7dcc757
         }
@@ -2493,7 +2316,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .people-info {
-            color: var(--cream)
+            color: var(--cream);
+            font-size: 18px
         }
 
         .people-info h2 {
@@ -2507,40 +2331,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .people-info strong {
-            color: var(--cream)
+            color: var(--cream);
+            font-size: 20px
         }
 
         .people-info p {
-            color: #cbd6c1
+            color: #e7dcc7;
+            line-height: 1.5
         }
 
         .people-info .stat {
             color: var(--cream);
+            font-size: 18px;
             background: #e7dcc70e;
             border-color: #e7dcc740
         }
 
-        .people-info .card-kicker {
-            color: #d1dac6;
-            font-size: 15px;
-            letter-spacing: 1px
-        }
-
         .people-info a {
-            color: #e6d7bb
+            color: #e6d7bb;
+            font-size: 17px;
+            line-height: 1.5
         }
 
         .people-info button {
             color: var(--cream)
         }
 
-        .people-info .card-hint {
-            color: #ced9bd !important
-        }
-
         .people-info details,
         .saved-points summary {
-            color: #c1ceb7
+            color: #e7dcc7;
+            font-size: 17px;
+            line-height: 1.5
         }
 
         .saved-points {
@@ -2680,12 +2501,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             stroke: #2b4234
         }
 
-        .status {
-            background: #2b4234ed;
-            border-color: #e7dcc759;
-            color: #e0dfcb
-        }
-
         .map-legend {
             background: #2b4234ed;
             border-color: #e7dcc759;
@@ -2806,10 +2621,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 letter-spacing: -3px
             }
 
-            .home-hero .site-kicker {
-                font-size: 15px
-            }
-
             .site-page {
                 padding-left: 28px;
                 padding-right: 28px
@@ -2821,10 +2632,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             .catalog-heading h2 {
                 font-size: 26px
-            }
-
-            .catalog-heading span {
-                font-size: 13px
             }
 
             .site-footer {
@@ -2944,10 +2751,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         /* Keep small text readable over the lighter parts of the backdrop. */
-        .site-kicker,
-        .catalog-heading span,
         .learning-breadcrumb,
-        .learning-caption,
         .text-link {
             color: #f1eadb
         }
@@ -3032,11 +2836,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .people-pin.is-complete .core {
-            fill: #85dda5
+            fill: var(--result-accent)
         }
 
         .people-pin.is-complete:not(.selected) .outer {
-            stroke: #85dda5
+            stroke: var(--result-accent)
         }
 
         .people-pin.is-complete:not(.selected):is(.active, :hover, :focus) .outer {
@@ -3044,17 +2848,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .people-card.is-complete {
-            border-color: #85dda5;
-            background: #244c38;
-            box-shadow: inset 4px 0 #85dda5
+            border-color: var(--result-accent);
+            background: var(--result-background);
+            box-shadow: inset 4px 0 var(--result-accent)
         }
 
         .people-card.is-complete:hover {
-            background: #2c5a43
+            background: linear-gradient(#ffffff0a, #ffffff0a), var(--result-background)
         }
 
         .people-card.is-complete .people-card-status {
-            color: #b4f1c1
+            color: var(--result-color)
         }
 
         .map-legend .map-focus-legend {
@@ -3063,11 +2867,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .map-legend {
-            font-size: 14px
+            font-size: 16px;
+            line-height: 1.4
         }
 
         .map-legend [hidden] {
             display: none
+        }
+
+        .head .muted {
+            color: #e7dcc7;
+            font-size: 17px;
+            line-height: 1.5
+        }
+
+        .info-empty p {
+            margin: 12px 0 0
+        }
+
+        .journey-step:first-child {
+            margin-top: 0
+        }
+
+        .journey-step:last-child {
+            margin-bottom: 0
+        }
+
+        .people-card-status:empty {
+            display: none
+        }
+
+        .people-card.is-complete p {
+            color: var(--result-color)
+        }
+
+        .slide-error,
+        .placeholder-content p {
+            font-size: 18px;
+            line-height: 1.5
         }
 
         .legend-test {
@@ -3077,8 +2914,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: #e7dcc7
         }
 
-        .legend-test.is-complete {
-            background: #85dda5
+        .legend-test:is(.is-high, .is-medium, .is-low) {
+            background: var(--result-accent)
         }
 
         /* Numbered image presentations. */
@@ -3290,7 +3127,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             pointer-events: none
         }
     </style>
-    <link rel="stylesheet" href="certificate.css?v=5a7ace97fed4">
+    <link rel="stylesheet" href="certificate.css?v=e8b8c6687bec">
 </head>
 
 <body>
@@ -3316,34 +3153,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <main id="homePage" class="site-page" aria-labelledby="homeTitle">
         <section class="home-hero">
             <div>
-                <div class="site-kicker">Путешествие с Узориком</div>
                 <h1 id="homeTitle" tabindex="-1">Этнокарта</h1>
-                <p class="hero-copy">Познакомься с народами России: узнай об их жизни и традициях, найди места
-                    проживания на карте и проверь свои знания.</p>
+                <p class="hero-copy">Открой народы России — их культуру, традиции и места проживания.</p>
                 <div class="site-actions"><a class="site-button" href="#peoples">Выбрать народ <span
                             aria-hidden="true">↓</span></a><a class="site-button secondary" href="#/map">Открыть карту
                         <span aria-hidden="true">↗</span></a></div>
             </div>
-            <div class="journey-card">
-                <p class="journey-heading">Твой путь знакомства</p>
+            <div class="journey-card" role="group" aria-label="Этапы знакомства">
                 <div class="journey-step"><span>01</span>
-                    <div><b>Выбери народ</b><small>На главной или на карте</small></div>
+                    <div><b>Выбери народ</b></div>
                 </div>
                 <div class="journey-step"><span>02</span>
-                    <div><b>Посмотри презентацию</b><small>Познакомься с культурой и традициями</small></div>
+                    <div><b>Посмотри презентацию</b></div>
                 </div>
                 <div class="journey-step"><span>03</span>
-                    <div><b>Пройди тест</b><small>Проверь, что удалось запомнить</small></div>
+                    <div><b>Пройди тест</b></div>
                 </div>
-                <p class="journey-note">Для всех десяти народов доступны презентации и тесты.</p>
             </div>
         </section>
         <section class="course-progress" aria-labelledby="courseProgressTitle">
-            <div><div class="site-kicker">Твои достижения</div>
-                <h2 id="courseProgressTitle">10 народов — одно большое путешествие</h2>
+            <div>
+                <h2 id="courseProgressTitle">Твой путь к сертификату</h2>
                 <p id="courseProgressText" aria-live="polite"></p>
                 <progress id="courseProgressBar" max="10" value="0" aria-label="Пройдено тестов"></progress>
-                <p class="progress-note">Сертификат доступен за максимальный балл во всех тестах. Прогресс хранится в этом браузере.</p>
             </div>
             <div class="course-progress-actions">
                 <a id="courseCertificateLink" class="site-button secondary" href="#/certificate">Мой прогресс</a>
@@ -3353,24 +3185,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </section>
         <section id="peoples" class="catalog" aria-labelledby="catalogTitle">
             <div class="catalog-heading">
-                <h2 id="catalogTitle">Народы России</h2><span>10 народов · 10 историй</span>
+                <h2 id="catalogTitle">Народы России</h2>
             </div>
             <div id="homePeoples" class="peoples-grid"></div>
         </section>
         <section class="map-banner">
             <div>
                 <h2>А где они живут?</h2>
-                <p>Исследуй карту: выбери номер, приблизь место проживания и узнай больше о народе.</p>
             </div><a class="site-button secondary" href="#/map">Перейти к карте <span aria-hidden="true">↗</span></a>
         </section>
-        <footer class="site-footer"><span>Этнокарта · знакомство с народами и культурами</span><span>Учимся видеть
-                больше</span></footer>
+        <footer class="site-footer">Этнокарта · Народы России</footer>
     </main>
     <main id="certificatePage" class="site-page certificate-page" hidden aria-labelledby="certificateTitle">
-        <div class="site-kicker">Твои достижения</div>
         <h1 id="certificateTitle" class="learning-title" tabindex="-1">Именной сертификат</h1>
         <p id="certificateStatus" class="certificate-intro" aria-live="polite"></p>
-        <p id="certificateStorageNotice" class="certificate-notice" role="status" hidden>Браузер не разрешает сохранить прогресс. Он доступен до закрытия страницы. Скачай сертификат, когда завершишь тесты.</p>
+        <p id="certificateStorageNotice" class="certificate-notice" role="status" hidden>Прогресс не сохраняется. Заверши тесты и скачай сертификат до закрытия страницы.</p>
         <section id="certificateChecklist" class="certificate-checklist" aria-label="Прогресс по всем тестам"></section>
         <p id="certificatePreviewNotice" class="certificate-notice" hidden>Предпросмотр из консоли. Реальный прогресс не изменяется.</p>
         <button id="certificateOpen" class="site-button" type="button" hidden>Получить сертификат</button>
@@ -3379,8 +3208,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <form id="certificateForm" class="certificate-form">
             <div class="certificate-dialog-heading"><h2 id="certificateDialogTitle">Твой именной сертификат</h2><button id="certificateClose" class="slide-control" type="button" aria-label="Закрыть окно">Закрыть</button></div>
             <label for="certificateName">Имя и фамилия для сертификата</label>
-            <p id="certificateNameHint" class="progress-note">Введи имя так, как оно должно быть написано в сертификате.</p>
-            <div class="certificate-name-row"><input id="certificateName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="certificateNameHint certificateNameError" placeholder="Например, Александра Иванова">
+            <div class="certificate-name-row"><input id="certificateName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="certificateNameError" placeholder="Например, Александра Иванова">
                 <button class="site-button" type="submit">Создать сертификат</button></div>
             <p id="certificateNameError" class="certificate-notice" role="alert"></p>
         </form>
@@ -3389,7 +3217,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div id="certificateActions" class="site-actions certificate-actions" hidden>
             <button id="certificateDownload" class="site-button" type="button">Скачать PNG</button>
             <button id="certificatePrint" class="site-button secondary" type="button">Печать / сохранить PDF</button>
-            <p class="progress-note">Для PDF выбери «Сохранить как PDF» в окне печати. Формат — A4, альбомный.</p>
+            <p class="progress-note">В окне печати выбери «Сохранить как PDF».</p>
         </div>
         <div class="progress-reset-section">
             <button id="certificateProgressReset" class="slide-control progress-reset" type="button" disabled>Сбросить весь прогресс</button>
@@ -3404,12 +3232,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <nav class="learning-steps" aria-label="Этапы знакомства"><a id="presentationStep"
                 class="learning-step text-link"><span>01</span>Презентация</a><a id="testStep"
                 class="learning-step text-link"><span>02</span>Тест</a></nav>
-        <div id="learningKicker" class="site-kicker"></div>
         <h1 id="learningTitle" class="learning-title" tabindex="-1"></h1>
         <section id="slidePlayer" class="slide-player" hidden aria-label="Презентация">
             <div id="slideStage" class="slide-stage"><img id="slideImage" alt="" decoding="async">
-                <div id="slideError" class="slide-error" role="alert" hidden>Не удалось загрузить слайд. Проверь, что
-                    папка prezentations находится рядом с файлом сайта.</div>
+                <div id="slideError" class="slide-error" role="alert" hidden>Слайд не загрузился. Обнови страницу или попробуй позже.</div>
             </div>
             <div class="slide-toolbar">
                 <div class="slide-buttons"><button id="slidePrev" class="slide-control"
@@ -3438,7 +3264,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                         stroke-linejoin="round" />
                 </svg>
                 <h2 id="placeholderTitle"></h2>
-                <p id="placeholderText"></p><span class="placeholder-badge">Скоро здесь</span>
+                <p id="placeholderText"></p>
             </div>
         </section>
         <div class="learning-actions">
@@ -3446,19 +3272,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     id="learningMap" class="text-link" href="#/map">Открыть на карте ↗</a></div><a id="learningNext"
                 class="site-button"></a>
         </div>
-        <p id="learningCaption" class="learning-caption"></p>
     </main>
     <div id="mapPage" class="app" hidden role="region" aria-label="Карта народов России">
         <aside>
             <div class="head">
-                <div class="eyebrow">АТЛАС / НАРОДЫ РОССИИ</div>
                 <h1>Карта народов<span style="color:#69d8be">.</span></h1>
-                <p class="muted">10 народов · перепись 2021. Исследуй места проживания на карте.</p>
+                <p class="muted">10 народов · Перепись 2021</p>
             </div>
             <div class="sidebar-scroll">
-                <div id="infoEmpty" class="info-empty"><strong>Узнай о народе</strong>Наведи на номер на карте — здесь
-                    появится карточка.<br><br>Нажми на номер, чтобы приблизить место проживания и увидеть ареал, границы
-                    регионов и их центры.</div>
+                <div id="infoEmpty" class="info-empty"><strong>Выбери народ на карте</strong><p>Нажми на номер, чтобы увидеть места проживания.</p></div>
                 <section id="peopleInfo" class="people-info" hidden aria-live="polite"><button type="button"
                         id="closePeople" aria-label="Закрыть сведения">×</button>
                     <div id="peopleInfoBody"></div>
@@ -3468,7 +3290,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <main class="map-area">
             <div class="topline">
                 <div class="map-tools"><button id="resetMap" class="btn" hidden>← Вся карта</button></div>
-                <strong>ГЕОГРАФИЧЕСКАЯ КАРТА</strong>
             </div>
             <div class="canvas"><svg xmlns="http://www.w3.org/2000/svg" id="mapSvg" viewBox="0 0 1540 857.485"
                     preserveAspectRatio="xMidYMid meet" aria-label="Векторная карта">
@@ -3657,17 +3478,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     <g id="selectedSettlement" pointer-events="none" style="display:none"></g>
                     <g id="peopleMarkers"></g>
                 </svg></div>
-            <div id="status" class="status">Наведи на номер — карточка слева. Нажми — исследуй место проживания.</div>
             <div id="mapLegend" class="map-legend" aria-label="Обозначения на карте">
-                <span><i class="legend-test is-complete" aria-hidden="true"></i>Тест пройден</span>
+                <span><i class="legend-test is-high" aria-hidden="true"></i>7 из 7</span>
+                <span><i class="legend-test is-medium" aria-hidden="true"></i>4–6 из 7</span>
+                <span><i class="legend-test is-low" aria-hidden="true"></i>0–3 из 7</span>
                 <span><i class="legend-test" aria-hidden="true"></i>Тест ещё не пройден</span>
                 <span id="mapFocusLegend" class="map-focus-legend" hidden><span><i class="legend-area"></i>Ареал
                     проживания</span><span><i class="legend-border"></i>Границы регионов</span><span><i
                         class="legend-center"></i>Региональные центры</span></span></div>
         </main>
     </div>
-    <script src="quiz.js?v=ac701d4fae87"></script>
-    <script src="certificate.js?v=7bc96235c05b"></script>
+    <script src="quiz.js?v=b17f66a8f29c"></script>
+    <script src="certificate.js?v=55e461483d8f"></script>
     <script>
         (() => {
             'use strict'; const NS = 'http://www.w3.org/2000/svg';
@@ -3680,8 +3502,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const PEOPLES = [{ "name": "Шорцы", "place": "Таштагол", "lat": 52.76, "lon": 87.85, "stat": "Всего в России: 10 507 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Горная Шория, юг Кузбасса; прилегающие районы Хакасии и Алтая.", "areas": [[[86.7, 54.2], [87.8, 54.4], [89.8, 54], [90.2, 52.8], [89.1, 51.8], [87.2, 52], [86.5, 53]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://genetik.pro/ru/narody/shorcy/", "Публикация численности по переписи 2021"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 10507, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Бесермяне", "place": "Глазов", "lat": 58.14, "lon": 52.67, "stat": "Всего в России: 2 036 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Северо-запад Удмуртии: бассейн Чепцы, Юкаменский, Глазовский, Ярский и Балезинский районы; группа в Слободском районе Кировской области.", "areas": [[[51.4, 57.5], [52.5, 57.45], [53.4, 57.9], [53.6, 58.4], [52.5, 58.65], [51.5, 58.5]], [[50, 58.55], [50.5, 58.55], [50.65, 58.85], [50.1, 58.95]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://genetik.pro/ru/narody/besermyane/", "Публикация численности по переписи 2021"], ["https://tatarica.org/ru/razdely/narody/udmurty/besermyane", "География проживания: Энциклопедия Tatarica: ареал"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 2036, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Сибирские эскимосы", "place": "Новое Чаплино", "lat": 64.4984, "lon": -172.8565, "stat": "Всего в России: 1 657 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке. Итог приведён для переписной категории «Эскимосы», а не отдельно для сибирских юпик.", "region": "Побережье Чукотского полуострова: Новое Чаплино, Сиреники, Провидения, Уэлькаль; северо-восточные поселения науканской группы. Здесь показана российская часть ареала.", "areas": [[[186.1, 64.15], [188.3, 64.1], [188.4, 64.8], [187.3, 65.05], [186, 64.8]], [[180.7, 65.3], [182.5, 65.3], [182.6, 66], [180.8, 66]], [[187, 65.4], [190.4, 65.3], [190.5, 66.3], [188.5, 66.6], [187, 66.1]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://nazaccent.ru/nations/eskimo/", "Публикация численности по переписи 2021"], ["https://lingsib.iea.ras.ru/ru/languages/eskimo.shtml", "География проживания: ИЭА РАН: распространение"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 1657, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Нанайцы", "place": "Найхин — Даерга", "lat": 49.2834, "lon": 136.467, "stat": "Всего в России: 11 623 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Средний и Нижний Амур, бассейны Горина, Кура и Урми; Уссури в Хабаровском и Приморском краях. Российская часть ареала.", "areas": [[[133, 48], [135, 48.1], [137.7, 49.5], [138.2, 51.6], [136, 51.8], [134, 50.5], [132.5, 49.2]], [[134, 46], [134.9, 46.1], [135.1, 47.7], [134.5, 48.4], [133.7, 47.5]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://genetik.pro/ru/narody/nanajcy/", "Публикация численности по переписи 2021"], ["https://minlang.iling-ran.ru/lang/nanayskiy-yazyk", "География проживания: ИЯз РАН: распространение"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 11623, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Тубалары", "place": "Горно-Алтайск", "lat": 51.958, "lon": 85.96, "stat": "Всего в России: 3 620 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Север Республики Алтай: Турочакский, Чойский и Майминский районы, Горно-Алтайск; бассейны Бии и север Телецкого озера.", "areas": [[[85.6, 51.6], [86.2, 51.2], [87.4, 51.3], [88, 51.6], [87.9, 52.4], [87.4, 52.6], [86.6, 52.3], [85.7, 52.1]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://sayan-altai.ru/wp-content/uploads/2026/01/nauchnoe-obozrenie-4-48.pdf", "Публикация численности по переписи 2021"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 3620, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Водь", "place": "Санкт-Петербург", "lat": 59.94, "lon": 30.31, "stat": "Всего в России: 99 чел. · перепись 2021", "note": "В субъекте РФ «г. Санкт-Петербург» перепись 2021 года учла 25 представителей води. В Ленинградской области — 40 суммарно. Без разбивки по населённым пунктам крупнейшая община не установлена.", "region": "Лужицы, Краколье (ныне часть Усть-Луги), Пиллово в Кингисеппском районе; городская община Санкт-Петербурга.", "areas": [[[28.35, 59.4], [28.85, 59.4], [28.9, 59.8], [28.35, 59.8]], [[30.05, 59.75], [30.65, 59.75], [30.65, 60.1], [30.05, 60.1]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://genetik.pro/ru/narody/vod/", "Публикация численности по переписи 2021"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 99, "settlementPopulation2021": 25, "largestSettlementVerified2021": false }, { "name": "Нивхи", "place": "Ноглики", "lat": 51.8, "lon": 143.16, "stat": "Всего в России: 3 842 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Низовья Амура и Амурский лиман; север и восток Сахалина, районы Ноглик, Охи, Тымовского и Поронайска; Южно-Сахалинск.", "areas": [[[138.5, 51], [140.8, 50.8], [141.6, 52.5], [141.5, 54], [140, 54.3], [138.5, 53]], [[141.5, 49], [143.5, 49], [144, 51.5], [143.5, 54.5], [141.5, 54.5]], [[142.5, 46.7], [143, 46.7], [143, 47.2], [142.5, 47.2]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://atlaskmns.ru/page/ru/people_nivhi_common.html", "Публикация численности по переписи 2021"], ["https://www.atlaskmns.ru/page/ru/people_nivhi_common.html", "География проживания: Атлас КМНС: ареал"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 3842, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Сету (сето)", "place": "Печоры", "lat": 57.813, "lon": 27.611, "stat": "Всего в России: 234 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке. В таблице национального состава сету выделены как подгруппа эстонцев.", "region": "Печорский район Псковской области: Печоры и окрестные деревни, включая район Изборска и Паниковичей. Российская часть Сетумаа.", "areas": [[[27.35, 57.55], [27.8, 57.5], [28.1, 57.75], [28.05, 58.05], [27.55, 58.05], [27.35, 57.8]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://genetik.pro/ru/narody/setu/", "Публикация численности по переписи 2021"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 234, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Удэгейцы", "place": "Красный Яр", "lat": 46.5419, "lon": 135.36, "stat": "Всего в России: 1 325 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Сихотэ-Алинь: бассейны Бикина, Хора, Самарги, Имана (Большой Уссурки) и Анюя в Приморском и Хабаровском краях.", "areas": [[[134, 45.5], [135.7, 45.4], [137.4, 46.8], [138.3, 48.3], [137.5, 49.5], [135.8, 49.7], [134.5, 48.3], [134, 46.5]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://genetik.pro/ru/narody/udegejcy/", "Публикация численности по переписи 2021"], ["https://minlang.iling-ran.ru/lang/udegeyskiy-yazyk", "География проживания: ИЯз РАН: таблица поселений и ареал"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 1325, "settlementPopulation2021": null, "largestSettlementVerified2021": false }, { "name": "Ительмены", "place": "Тигиль", "lat": 57.759, "lon": 158.674, "stat": "Всего в России: 2 596 чел. · перепись 2021", "note": "Точка обозначает известное место проживания. Численность этого народа в данном населённом пункте и его первое место по переписи 2021 года не подтверждены. Общероссийское число выше не относится к этой точке.", "region": "Западная Камчатка: Тигиль, Ковран, Усть-Хайрюзово, Седанка, Палана; Мильково и южные города Камчатки. Также общины в Магадане, Тауйске и Оле.", "areas": [[[155.5, 56.6], [157, 56.1], [159.2, 56.8], [160.4, 59.4], [158.5, 59.7], [156.8, 58.3]], [[157.3, 52.6], [159.1, 52.6], [160.2, 54.6], [159, 55.1], [157.3, 54.4]], [[148.4, 59.35], [151.6, 59.35], [151.6, 60.1], [148.4, 60.1]]], "sources": [["https://rosstat.gov.ru/storage/mediabank/Tom5_tab1_VPN-2020.xlsx", "Росстат: ВПН-2020, том 5, таблица 1 (перепись 2021)"], ["https://www.atlaskmns.ru/page/ru/people_itelmeny_common.html", "Публикация численности по переписи 2021"]], "censusYear": 2021, "populationScope": "Российская Федерация", "populationRussia": 2596, "settlementPopulation2021": null, "largestSettlementVerified2021": false }];
             const REGIONAL_CENTERS = [{ "name": "Майкоп", "region": "RU-AD", "lon": 40.120021, "lat": 44.609976 }, { "name": "Симферополь", "region": "UA-43", "lon": 34.098735, "lat": 44.949154 }, { "name": "Черкесск", "region": "RU-KC", "lon": 42.060006, "lat": 44.290409 }, { "name": "Владикавказ", "region": "RU-SE", "lon": 44.669976, "lat": 43.050381 }, { "name": "Калуга", "region": "RU-KLU", "lon": 36.270024, "lat": 54.520379 }, { "name": "Саранск", "region": "RU-MO", "lon": 45.180022, "lat": 54.170374 }, { "name": "Йошкар-Ола", "region": "RU-ME", "lon": 47.874948, "lat": 56.635392 }, { "name": "Великий Новгород", "region": "RU-NGR", "lon": 31.330015, "lat": 58.499981 }, { "name": "Курск", "region": "RU-KRS", "lon": 36.190028, "lat": 51.73998 }, { "name": "Тула", "region": "RU-TUL", "lon": 37.629941, "lat": 54.199959 }, { "name": "Тамбов", "region": "RU-TAM", "lon": 41.430019, "lat": 52.730023 }, { "name": "Курган", "region": "RU-KGN", "lon": 65.344993, "lat": 55.45996 }, { "name": "Салехард", "region": "RU-YAN", "lon": 66.60998, "lat": 66.53502 }, { "name": "Сыктывкар", "region": "RU-KO", "lon": 50.819988, "lat": 61.659995 }, { "name": "Чебоксары", "region": "RU-CU", "lon": 47.250025, "lat": 56.12997 }, { "name": "Ханты-Мансийск", "region": "RU-KHM", "lon": 69.001514, "lat": 61.001534 }, { "name": "Горно-Алтайск", "region": "RU-AL", "lon": 85.957688, "lat": 51.961336 }, { "name": "Махачкала", "region": "RU-DA", "lon": 47.499984, "lat": 42.980024 }, { "name": "Биробиджан", "region": "RU-YEV", "lon": 132.950789, "lat": 48.797421 }, { "name": "Иваново", "region": "RU-IVA", "lon": 41.009993, "lat": 57.01002 }, { "name": "Кострома", "region": "RU-KOS", "lon": 40.940023, "lat": 57.770026 }, { "name": "Липецк", "region": "RU-LIP", "lon": 39.639999, "lat": 52.620004 }, { "name": "Орёл", "region": "RU-ORL", "lon": 36.069984, "lat": 52.969957 }, { "name": "Белгород", "region": "RU-BEL", "lon": 36.599926, "lat": 50.629996 }, { "name": "Владимир", "region": "RU-VLA", "lon": 40.409926, "lat": 56.12997 }, { "name": "Нарьян-Мар", "region": "RU-NEN", "lon": 53.057423, "lat": 67.647407 }, { "name": "Ижевск", "region": "RU-UD", "lon": 53.230022, "lat": 56.85003 }, { "name": "Элиста", "region": "RU-KL", "lon": 44.208712, "lat": 46.328657 }, { "name": "Нальчик", "region": "RU-KB", "lon": 43.617947, "lat": 43.498106 }, { "name": "Ставрополь", "region": "RU-STA", "lon": 41.980011, "lat": 45.050001 }, { "name": "Калининград", "region": "RU-KGD", "lon": 20.497343, "lat": 54.700006 }, { "name": "Псков", "region": "RU-PSK", "lon": 28.32994, "lat": 57.829996 }, { "name": "Брянск", "region": "RU-BRY", "lon": 34.429981, "lat": 53.259991 }, { "name": "Смоленск", "region": "RU-SMO", "lon": 32.047336, "lat": 54.782688 }, { "name": "Петрозаводск", "region": "RU-KR", "lon": 34.361223, "lat": 61.781318 }, { "name": "Тверь", "region": "RU-TVE", "lon": 35.889995, "lat": 56.859978 }, { "name": "Вологда", "region": "RU-VLG", "lon": 39.919982, "lat": 59.209989 }, { "name": "Ярославль", "region": "RU-YAR", "lon": 39.87001, "lat": 57.619983 }, { "name": "Ростов-на-Дону", "region": "RU-ROS", "lon": 39.71071, "lat": 47.236594 }, { "name": "Краснодар", "region": "RU-KDA", "lon": 39.000038, "lat": 45.019977 }, { "name": "Пенза", "region": "RU-PNZ", "lon": 44.999982, "lat": 53.180021 }, { "name": "Рязань", "region": "RU-RYA", "lon": 39.719994, "lat": 54.619959 }, { "name": "Воронеж", "region": "RU-VOR", "lon": 39.186843, "lat": 51.66539 }, { "name": "Челябинск", "region": "RU-CHE", "lon": 61.436722, "lat": 55.156937 }, { "name": "Киров", "region": "RU-KIR", "lon": 49.669981, "lat": 58.590053 }, { "name": "Астрахань", "region": "RU-AST", "lon": 48.054989, "lat": 46.348655 }, { "name": "Оренбург", "region": "RU-ORE", "lon": 55.110011, "lat": 51.779978 }, { "name": "Саратов", "region": "RU-SAR", "lon": 46.02805, "lat": 51.581936 }, { "name": "Ульяновск", "region": "RU-ULY", "lon": 48.410006, "lat": 54.329977 }, { "name": "Омск", "region": "RU-OMS", "lon": 73.398008, "lat": 54.991934 }, { "name": "Тюмень", "region": "RU-TYU", "lon": 65.529995, "lat": 57.140012 }, { "name": "Кемерово", "region": "RU-KEM", "lon": 86.08998, "lat": 55.339967 }, { "name": "Грозный", "region": "RU-CE", "lon": 45.698699, "lat": 43.318685 }, { "name": "Абакан", "region": "RU-KK", "lon": 91.445002, "lat": 53.703685 }, { "name": "Кызыл", "region": "RU-TY", "lon": 94.383066, "lat": 51.7067 }, { "name": "Улан-Удэ", "region": "RU-BU", "lon": 107.624996, "lat": 51.824988 }, { "name": "Благовещенск", "region": "RU-AMU", "lon": 127.533342, "lat": 50.266607 }, { "name": "Хабаровск", "region": "RU-KHA", "lon": 135.120011, "lat": 48.454987 }, { "name": "Южно-Сахалинск", "region": "RU-SAK", "lon": 142.740011, "lat": 46.964974 }, { "name": "Севастополь", "region": "UA-40", "lon": 33.524395, "lat": 44.603925 }, { "name": "Томск", "region": "RU-TOM", "lon": 84.975009, "lat": 56.494987 }, { "name": "Анадырь", "region": "RU-CHU", "lon": 177.474996, "lat": 64.73699 }, { "name": "Мурманск", "region": "RU-MUR", "lon": 33.100036, "lat": 68.969988 }, { "name": "Архангельск", "region": "RU-ARK", "lon": 40.545008, "lat": 64.574959 }, { "name": "Нижний Новгород", "region": "RU-NIZ", "lon": 43.998148, "lat": 56.334953 }, { "name": "Волгоград", "region": "RU-VGG", "lon": 44.498015, "lat": 48.711956 }, { "name": "Уфа", "region": "RU-BA", "lon": 56.038085, "lat": 54.791921 }, { "name": "Екатеринбург", "region": "RU-SVE", "lon": 60.598014, "lat": 56.851976 }, { "name": "Самара", "region": "RU-SAM", "lon": 50.149349, "lat": 53.196953 }, { "name": "Казань", "region": "RU-TA", "lon": 49.124399, "lat": 55.751888 }, { "name": "Барнаул", "region": "RU-ALT", "lon": 83.745007, "lat": 53.354998 }, { "name": "Новосибирск", "region": "RU-NVS", "lon": 82.958096, "lat": 55.031906 }, { "name": "Иркутск", "region": "RU-IRK", "lon": 104.283869, "lat": 52.284604 }, { "name": "Красноярск", "region": "RU-KYA", "lon": 92.864055, "lat": 56.015929 }, { "name": "Чита", "region": "RU-ZAB", "lon": 113.465002, "lat": 52.055025 }, { "name": "Владивосток", "region": "RU-PRI", "lon": 131.910026, "lat": 43.130015 }, { "name": "Якутск", "region": "RU-SA", "lon": 129.735016, "lat": 62.034959 }, { "name": "Магадан", "region": "RU-MAG", "lon": 150.810009, "lat": 59.57498 }, { "name": "Пермь", "region": "RU-PER", "lon": 56.248047, "lat": 58.001906 }, { "name": "Петропавловск-Камчатский", "region": "RU-KAM", "lon": 158.62302, "lat": 53.061992 }, { "name": "Санкт-Петербург", "region": "RU-SPE", "lon": 30.314074, "lat": 59.94096 }, { "name": "Москва", "region": "RU-MOS", "lon": 37.613577, "lat": 55.75411 }, { "name": "Гатчина", "region": "RU-LEN", "lon": 30.128, "lat": 59.565 }, { "name": "Магас", "region": "RU-IN", "lon": 44.813, "lat": 43.166 }];
             let selectedPeople = null, hoverPeople = null, cardPeople = null;
-            const OVERVIEW_HINT = 'Наведи на номер — карточка слева. Нажми — исследуй место проживания.';
-            const FOCUS_HINT = 'Нажми на свободное место карты, чтобы вернуться к общему виду.';
             const PEOPLE_REGIONS = [['RU-KEM', 'RU-KK', 'RU-AL'], ['RU-UD', 'RU-KIR'], ['RU-CHU'], ['RU-KHA', 'RU-PRI'], ['RU-AL'], ['RU-LEN', 'RU-SPE'], ['RU-KHA', 'RU-SAK'], ['RU-PSK'], ['RU-KHA', 'RU-PRI'], ['RU-KAM', 'RU-MAG']];
             const FULL_VIEW = [0, 0, 1540, 857.485], areaNodes = [], pinNodes = [], capitalNodes = [];
             let currentView = FULL_VIEW.slice(), viewAnimation = 0, resizeFrame = 0;
@@ -3712,8 +3532,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 if (cardPeople === i && (i !== null || $('peopleInfo').hidden)) return; cardPeople = i; const panel = $('peopleInfo'); panel.hidden = i === null; $('infoEmpty').hidden = i !== null; if (i === null) return;
                 const p = PEOPLES[i], body = $('peopleInfoBody'); body.replaceChildren();
                 function item(tag, text, cls, parent = body) { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; parent.append(el); return el }
-                item('div', 'Народ ' + (i + 1) + ' / 10', 'card-kicker'); item('h2', p.name); item('strong', 'Место проживания: ' + p.place); item('p', p.stat, 'stat'); item('p', 'Ареал: ' + p.region);
-                item('p', selectedPeople === null ? 'Нажми на номер на карте, чтобы рассмотреть ареал и регионы.' : 'Показаны ареал проживания и региональные центры.', 'card-hint');
+                item('h2', p.name); item('strong', p.place); item('p', p.stat, 'stat'); item('p', 'Ареал: ' + p.region);
                 const actions = item('div', '', 'card-actions'); const learn = item('a', 'Узнать больше →', 'learn-more', actions); learn.href = lessonURL(i);
                 const details = item('details', ''); item('summary', 'О данных и источниках', null, details); item('p', p.note, null, details); item('p', 'Ареал схематичный: показаны основные зоны проживания в России.', null, details);
                 for (const [url, label] of p.sources) { const a = item('a', label + ' ↗', null, details); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer' }
@@ -3729,14 +3548,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 $('mapSvg').classList.add('focused'); $('regionBorders').style.display = ''; $('regionalCenters').style.display = ''; $('selectedSettlement').style.display = '';
                 const settlement = PEOPLES[i], isRegionalCenter = REGIONAL_CENTERS.some(city => city.name === settlement.place); $('selectedSettlement').replaceChildren();
                 if (isRegionalCenter) { $('selectedSettlement').style.display = 'none' } else { const label = svgNode('text', { x: 9, y: -10, class: 'settlement-label' }); label.textContent = settlement.place; $('selectedSettlement').append(label) }
-                $('resetMap').hidden = false; $('mapFocusLegend').hidden = false; $('status').textContent = FOCUS_HINT;
+                $('resetMap').hidden = false; $('mapFocusLegend').hidden = false;
                 showPeople(i); animateView(focusBounds(i)); $('resetMap').focus({ preventScroll: true });
             }
             function resetMap() {
                 const previous = selectedPeople; selectedPeople = null; hoverPeople = null; cardPeople = null;
                 areaNodes.forEach(n => n.style.display = 'none'); pinNodes.forEach((n, j) => { n.style.display = ''; n.setAttribute('tabindex', '0'); n.setAttribute('aria-pressed', 'false'); n.setAttribute('aria-label', peoplePinLabel(j)); n.classList.remove('active'); n.classList.remove('selected') });
                 for (const id of ['regionBorders', 'regionalCenters', 'selectedSettlement']) $(id).style.display = 'none';
-                $('mapSvg').classList.remove('focused'); $('resetMap').hidden = true; $('mapFocusLegend').hidden = true; $('status').textContent = OVERVIEW_HINT;
+                $('mapSvg').classList.remove('focused'); $('resetMap').hidden = true; $('mapFocusLegend').hidden = true;
                 showPeople(null); animateView(FULL_VIEW.slice()); if (previous !== null) { pinNodes[previous].focus({ preventScroll: true }); pinNodes[previous].classList.remove('active'); cardPeople = null; showPeople(null) }
             }
             function renderPeoples() {
@@ -3767,23 +3586,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 // An older cached progress script must not prevent map navigation.
                 return typeof EthnoProgress.isTestComplete === 'function' && EthnoProgress.isTestComplete(slug);
             }
+            function getTestResult(slug) {
+                return typeof EthnoProgress.getResult === 'function' ? EthnoProgress.getResult(slug) : null;
+            }
+            function testStatusLabel(slug) {
+                const result = getTestResult(slug);
+                return result ? 'Лучший результат: ' + result.score + ' из ' + result.total :
+                    (isTestComplete(slug) ? 'Тест пройден' : 'Тест ещё не пройден');
+            }
             function peoplePinLabel(i) {
                 return PEOPLES[i].name + ' - ' + (selectedPeople === i ? 'вернуться ко всей карте' : PEOPLES[i].place) + '. ' +
-                    (isTestComplete(PEOPLE_SLUGS[i]) ? 'Тест пройден' : 'Тест ещё не пройден');
+                    testStatusLabel(PEOPLE_SLUGS[i]);
             }
             function updateLearningProgress() {
                 const cards = $('homePeoples').querySelectorAll('.people-card');
                 PEOPLE_SLUGS.forEach((slug, i) => {
-                    const complete = isTestComplete(slug), card = cards[i], pin = pinNodes[i];
+                    const result = getTestResult(slug), complete = isTestComplete(slug), card = cards[i], pin = pinNodes[i];
+                    const level = result ? getQuizResultLevel(result.score, result.total) : null;
+                    for (const node of [card, pin]) {
+                        if (!node) continue;
+                        for (const value of ['high', 'medium', 'low']) node.classList.toggle('is-' + value, level === value);
+                    }
                     if (card) {
                         card.classList.toggle('is-complete', complete);
-                        card.querySelector('.people-card-status').textContent = complete ? '✓ Тест пройден' : 'ЗНАКОМСТВО';
-                        card.setAttribute('aria-label', PEOPLES[i].name + ' - открыть презентацию. ' + (complete ? 'Тест пройден' : 'Тест ещё не пройден'));
+                        card.querySelector('.people-card-status').textContent = result ? '✓ ' + result.score + ' из ' + result.total : complete ? 'Тест пройден' : '';
+                        card.setAttribute('aria-label', PEOPLES[i].name + ' - открыть презентацию. ' + testStatusLabel(slug));
                     }
                     if (pin) {
                         pin.classList.toggle('is-complete', complete);
                         pin.setAttribute('aria-label', peoplePinLabel(i));
-                        pin.querySelector('title').textContent = PEOPLES[i].name + '. ' + (complete ? 'Тест пройден' : 'Тест ещё не пройден');
+                        pin.querySelector('title').textContent = PEOPLES[i].name + '. ' + testStatusLabel(slug);
                     }
                 });
             }
@@ -3791,7 +3623,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 const grid = $('homePeoples'); grid.replaceChildren();
                 PEOPLES.forEach((person, i) => {
                     const card = document.createElement('a'); card.className = 'people-card'; card.href = lessonURL(i); card.setAttribute('aria-label', person.name + ' — открыть презентацию');
-                    const top = document.createElement('div'); top.className = 'people-card-top'; const num = document.createElement('span'); num.className = 'people-card-number'; num.textContent = String(i + 1).padStart(2, '0'); const tag = document.createElement('span'); tag.className = 'people-card-status'; tag.textContent = 'ЗНАКОМСТВО'; top.append(num, tag);
+                    const top = document.createElement('div'); top.className = 'people-card-top'; const num = document.createElement('span'); num.className = 'people-card-number'; num.textContent = String(i + 1).padStart(2, '0'); const tag = document.createElement('span'); tag.className = 'people-card-status'; top.append(num, tag);
                     const title = document.createElement('h3'); title.textContent = person.name; const region = document.createElement('p'); region.textContent = PEOPLE_LOCATIONS[i];
                     const action = document.createElement('div'); action.className = 'people-card-cta'; const text = document.createElement('span'); text.textContent = 'Узнать больше'; const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true'); action.append(text, arrow); card.append(top, title, region, action); grid.append(card);
                 });
@@ -3837,7 +3669,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     const button = document.createElement('button'); button.type = 'button'; button.className = 'slide-dot'; button.dataset.slide = number; button.textContent = number; button.setAttribute('aria-label', 'Слайд ' + number); button.onclick = () => showSlide(number); $('slidePages').append(button);
                 }
                 showSlide(1);
-                $('learningCaption').textContent = 'В презентации ' + deck.count + ' слайдов. После просмотра можно пройти тест.';
             }
             $('slidePrev').onclick = () => showSlide(currentSlide - 1);
             $('slideNext').onclick = () => showSlide(currentSlide + 1);
@@ -3871,20 +3702,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             function showLearning(i, stage) {
                 const isTest = stage === 'test', name = PEOPLES[i].name;
                 $('breadcrumbPeople').textContent = name; $('breadcrumbStage').textContent = isTest ? 'Тест' : 'Презентация';
-                $('learningKicker').textContent = isTest ? 'Проверь свои знания' : 'Знакомство с народом'; $('learningTitle').textContent = name;
+                $('learningTitle').textContent = name;
                 $('placeholderTitle').textContent = isTest ? 'Тест готовится' : 'Презентация готовится';
-                $('placeholderText').textContent = isTest ? 'Здесь появятся вопросы по презентации о народе «' + name + '». Пока тест недоступен — возвращайся позже.' : 'Здесь появится презентация о народе «' + name + '»: его культуре, традициях и местах проживания. Материал пока не добавлен.';
+                $('placeholderText').textContent = 'Материал скоро появится. Выбери другой народ.';
                 $('presentationIcon').hidden = isTest; $('testIcon').hidden = !isTest;
                 for (const [id, kind] of [['presentationStep', 'presentation'], ['testStep', 'test']]) { const link = $(id); link.href = lessonURL(i, kind); link.classList.toggle('active', kind === stage); if (kind === stage) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current') }
                 $('learningBack').href = isTest ? lessonURL(i) : '#/'; $('learningBack').textContent = isTest ? '← К презентации' : '← К списку народов';
                 $('learningMap').href = '#/map/' + PEOPLE_SLUGS[i]; $('learningNext').href = isTest ? '#/' : lessonURL(i, 'test'); $('learningNext').textContent = isTest ? 'Выбрать другой народ →' : 'Далее: тест →';
-                $('learningCaption').textContent = isTest ? 'Это страница-заглушка. Вопросы и результаты появятся после добавления теста.' : 'Следующий шаг — тест. Пока для него также открывается страница-заглушка.';
                 openPresentation(i, stage);
                 $('quiz').hidden = !isTest;
                 if (isTest) {
                     document.querySelector('.placeholder-content').hidden = true;
                     $('learningNext').hidden = true;
-                    $('learningCaption').textContent = 'Вопросы составлены по материалам презентации.';
                     renderQuiz($('quiz'), PEOPLE_SLUGS[i]);
                 }
                 document.title = name + ' — ' + (isTest ? 'тест' : 'презентация') + ' · Этнокарта';

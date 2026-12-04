@@ -93,6 +93,11 @@ itelmeny: [
 };
 
 let quizNotchObserver;
+function getQuizResultLevel(score, total) {
+    const ratio = score / total;
+    return score === total ? 'high' : ratio >= 0.5 ? 'medium' : 'low';
+}
+
 function renderQuiz(container, slug) {
     if (quizNotchObserver) quizNotchObserver.disconnect();
     const questions = QUIZZES[slug];
@@ -103,14 +108,12 @@ function renderQuiz(container, slug) {
     form.className = 'quiz-form';
     const intro = document.createElement('div'); intro.className = 'quiz-intro';
     const heading = document.createElement('h2'); heading.textContent = 'Что ты запомнил?';
-    const hint = document.createElement('p'); hint.textContent = 'Выбери один ответ на каждый вопрос, затем проверь результат.';
-    intro.append(heading, hint); form.append(intro);
+    intro.append(heading); form.append(intro);
     const storageNotice = document.createElement('p'); storageNotice.className = 'quiz-storage-notice';
     storageNotice.setAttribute('role', 'status'); intro.append(storageNotice);
     const updateStorageNotice = () => {
-        storageNotice.textContent = window.EthnoProgress?.isStorageAvailable()
-            ? 'Ответы сохраняются автоматически в этом браузере. Можно вернуться позже и продолжить.'
-            : 'Браузер не разрешает сохранение. После закрытия или обновления страницы ответы могут потеряться.';
+        storageNotice.hidden = window.EthnoProgress?.isStorageAvailable() === true;
+        storageNotice.textContent = storageNotice.hidden ? '' : 'Ответы не сохраняются. Заверши тест до закрытия страницы.';
     };
     updateStorageNotice();
     const progress = document.createElement('p'); progress.className = 'quiz-progress'; progress.setAttribute('aria-live', 'polite');
@@ -164,7 +167,7 @@ function renderQuiz(container, slug) {
         form.querySelectorAll('.quiz-question, .quiz-legend').forEach(element => quizNotchObserver.observe(element));
     }
     requestAnimationFrame(updateNotches);
-    const updateProgress = () => { const count = form.querySelectorAll('input:checked').length; progress.textContent = 'Отвечено: ' + count + ' из ' + questions.length; };
+    const updateProgress = () => { const count = form.querySelectorAll('input:checked').length; progress.textContent = 'Ответов: ' + count + ' / ' + questions.length; };
     const saveAttempt = submitted => {
         const answers = questions.map((_, index) => {
             const selected = form.querySelector('input[name="question-' + index + '"]:checked');
@@ -182,18 +185,17 @@ function renderQuiz(container, slug) {
         fields.forEach((field, index) => {
             const selected = field.querySelector('input:checked'); const correct = selected.value === '0'; if (correct) score++;
             field.querySelectorAll('input').forEach(input => { input.disabled = true; if (input.value === '0') input.closest('label').classList.add('is-correct'); else if (input.checked) input.closest('label').classList.add('is-wrong'); });
-            const feedback = field.querySelector('.quiz-feedback'); feedback.hidden = false; feedback.textContent = correct ? 'Твой ответ верный.' : 'Твой ответ неверный. Правильный ответ: ' + questions[index][1] + '.'; feedback.classList.toggle('is-wrong', !correct);
+            const feedback = field.querySelector('.quiz-feedback'); feedback.hidden = false; feedback.textContent = correct ? 'Верно' : 'Правильный ответ: ' + questions[index][1] + '.'; feedback.classList.toggle('is-wrong', !correct);
         });
-        const ratio = score / questions.length;
-        result.classList.add(ratio >= 0.8 ? 'is-high' : ratio >= 0.5 ? 'is-medium' : 'is-low');
-        result.hidden = false; result.textContent = 'Результат: ' + score + ' из ' + questions.length + '. ' + (score === questions.length ? 'Отлично! Все ответы верны.' : 'Посмотри ответы ниже и попробуй ещё раз.');
+        result.classList.add('is-' + getQuizResultLevel(score, questions.length));
+        result.hidden = false; result.textContent = score + ' из ' + questions.length + ' верно' + (score === questions.length ? '. Отлично!' : '');
         if (window.EthnoProgress) {
             if (!restoring) saveAttempt(true);
             if (!restoring) EthnoProgress.saveResult(slug, score);
             const perfect = EthnoProgress.perfectCount();
             updateStorageNotice();
             achievement.hidden = false;
-            achievement.textContent = EthnoProgress.isComplete() ? 'Получить именной сертификат' : 'На максимальный балл: ' + perfect + ' из ' + Object.keys(QUIZZES).length;
+            achievement.textContent = EthnoProgress.isComplete() ? 'Получить сертификат' : 'К сертификату · ' + perfect + ' / ' + Object.keys(QUIZZES).length;
         }
         submit.hidden = true; retry.hidden = false; message.textContent = ''; result.tabIndex = -1;
         if (!restoring) result.focus();

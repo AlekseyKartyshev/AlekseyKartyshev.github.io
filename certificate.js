@@ -70,6 +70,10 @@
 
     function completedCount() { return peoples.filter(({ slug }) => state.results[slug]).length; }
     function isTestComplete(slug) { return Object.hasOwn(state.results, slug); }
+    function getResult(slug) {
+        const result = state.results[slug];
+        return result ? { ...result } : null;
+    }
     function perfectCount() { return peoples.filter(({ slug }) => state.results[slug]?.score === QUIZZES[slug].length).length; }
     function hasProgress() {
         return completedCount() > 0 || Object.values(state.attempts).some(attempt => attempt.answers.some(answer => answer !== null));
@@ -78,7 +82,7 @@
     function canGenerate() { return previewMode || isComplete(); }
     function updateSummary() {
         const count = perfectCount();
-        $('courseProgressText').textContent = 'На максимальный балл: ' + count + ' из ' + peoples.length + (isComplete() ? '. Твой сертификат уже доступен!' : '. Для сертификата реши все тесты без ошибок.');
+        $('courseProgressText').textContent = isComplete() ? 'Все тесты без ошибок. Сертификат твой!' : 'Без ошибок: ' + count + ' из ' + peoples.length + ' тестов';
         $('courseProgressBar').max = peoples.length;
         $('courseProgressBar').value = count;
         $('courseCertificateLink').textContent = isComplete() ? 'Получить сертификат' : 'Мой прогресс';
@@ -106,8 +110,8 @@
         for (const id of ['courseResetStatus', 'certificateResetStatus']) {
             const notice = $(id);
             if (notice) notice.textContent = saved
-                ? 'Результаты и сохранённые ответы сброшены. Можно начать заново.'
-                : 'Не удалось сбросить результаты: браузер не разрешает изменить сохранения. Попробуйте ещё раз.';
+                ? 'Прогресс сброшен. Начни заново.'
+                : 'Не удалось сбросить прогресс. Попробуй ещё раз.';
         }
     }
 
@@ -232,8 +236,8 @@
     function render() {
         updateSummary();
         $('certificateStatus').textContent = isComplete()
-            ? 'Все ' + peoples.length + ' тестов решены на максимальный балл! Получи сертификат и укажи имя и фамилию. Если закрыть окно, на сертификате будет «Фамилия Имя» — это можно изменить позже.'
-            : 'На максимальный балл решено ' + perfectCount() + ' из ' + peoples.length + ' тестов. Для сертификата нужно правильно ответить на каждый вопрос во всех тестах. Можно повторять попытки — сохраняется лучший результат.';
+            ? 'Все тесты без ошибок! Добавь своё имя и скачай сертификат.'
+            : 'Реши все ' + peoples.length + ' тестов без ошибок — получи именной сертификат. Учитываем лучший результат.';
         $('certificatePreviewNotice').hidden = !previewMode;
         $('certificateChecklist').replaceChildren();
         for (const { slug, name } of peoples) {
@@ -241,7 +245,7 @@
             const link = document.createElement('a'); link.href = '#/test/' + slug;
             link.className = 'certificate-test' + (result?.score === QUIZZES[slug].length ? ' is-complete' : '');
             const title = document.createElement('span'); title.textContent = name;
-            const status = document.createElement('span'); status.textContent = result ? 'Лучший результат · ' + result.score + ' из ' + result.total : 'Пройти тест';
+            const status = document.createElement('span'); status.textContent = result ? result.score + ' из ' + result.total : 'Пройти тест';
             link.append(title, status); $('certificateChecklist').append(link);
         }
         $('certificateOpen').hidden = !canGenerate();
@@ -294,7 +298,7 @@
             if (!canGenerate()) { $('certificateDialog').close(); render(); return; }
             const name = cleanName($('certificateName').value);
             if (!validName(name)) {
-                $('certificateNameError').textContent = 'Введи имя и фамилию, разделённые пробелом (до 80 символов). Допустимы буквы, дефисы и апострофы.';
+                $('certificateNameError').textContent = 'Укажи имя и фамилию буквами через пробел. Допустимы дефисы и апострофы.';
                 $('certificateName').setAttribute('aria-invalid', 'true'); $('certificateName').focus(); return;
             }
             if (previewMode) previewName = name;
@@ -323,7 +327,7 @@
                 link.download = 'Этнокарта — ' + name + '.png';
                 document.body.append(link); link.click(); link.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 30000);
-            } catch { $('certificateRenderError').textContent = 'Не удалось скачать PNG. Открой сайт через локальный сервер или воспользуйся печатью в PDF.'; }
+            } catch { $('certificateRenderError').textContent = 'Не удалось скачать изображение. Попробуй «Печать / сохранить PDF».'; }
         });
         $('certificatePrint').addEventListener('click', () => { if (canGenerate() && certificateCanvas) window.print(); });
         window.addEventListener('storage', event => {
@@ -337,6 +341,6 @@
         });
     }
 
-    window.EthnoProgress = { init, saveResult, getAttempt, saveAttempt, completedCount, perfectCount, isComplete, isTestComplete, isStorageAvailable: () => storageAvailable, render, leaveCertificate };
+    window.EthnoProgress = { init, saveResult, getResult, getAttempt, saveAttempt, completedCount, perfectCount, isComplete, isTestComplete, isStorageAvailable: () => storageAvailable, render, leaveCertificate };
     window.previewCertificate = previewCertificate;
 })();
